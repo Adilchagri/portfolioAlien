@@ -1,0 +1,317 @@
+export const PORTFOLIO_COPY = {
+  en: {
+    nav: {
+      about: '01. ABOUT',
+      projects: '02. WORK',
+      experience: '03. TRACK',
+      contact: '04. CONTACT',
+      downloadCv: 'DOWNLOAD CV',
+    },
+    hero: {
+      badge: 'PFE 2027 • AVAILABLE FEB 2027 (4–6 MONTHS)',
+      firstName: 'ADIL',
+      lastName: 'CHAGRI',
+      role: 'AI ENGINEER & FULL STACK DEVELOPER',
+      bio: "Master's student in Information Systems & AI building end-to-end Deep Learning pipelines, NLP/LLM assistants, and production Full Stack platforms.",
+      ctaWork: 'EXPLORE WORK',
+      ctaContact: 'GET IN TOUCH',
+      stats: [
+        { value: '2ND PLACE', label: 'RALLY IA MERZOGA 2026' },
+        { value: '33.23 dB', label: 'MRI U-NET PSNR' },
+        { value: '83.6%', label: 'DEEPGLOBE PIXEL ACC' },
+      ],
+    },
+    about: {
+      tag: '01 // CORE ARCHITECTURE',
+      title: 'ENGINEERED FOR PRODUCTION',
+      p1: "Currently pursuing a Master's in Information Systems & Artificial Intelligence at Faculté Polydisciplinaire de Khouribga (2025–2027) after graduating Valedictorian (BTS) and completing my Licence in AI.",
+      p2: 'From low-field MRI enhancement in PyTorch at SPARK Academy / MAI Lab to Full Stack & AI automation systems in production at Atlas Ascenseur Maroc, I bridge applied research and shipping real software.',
+      stackTitle: 'TECHNICAL STACK',
+    },
+    projects: {
+      tag: '02 // DEPLOYED SYSTEMS',
+      title: 'SELECTED WORK',
+      viewBtn: 'CASE STUDY',
+      codeBtn: 'VIEW REPOSITORY',
+      filters: [
+        { id: 'all', label: 'ALL' },
+        { id: 'ai', label: 'AI / DL' },
+        { id: 'fullstack', label: 'FULL STACK' },
+        { id: 'data', label: 'DATA & DB' },
+      ],
+    },
+    experience: {
+      tag: '03 // TRACK RECORD',
+      title: 'EXPERIENCE & EDUCATION',
+    },
+    contact: {
+      tag: '04 // TELEMETRY LINK',
+      title: "LET'S BUILD SOMETHING FAST.",
+      subtitle:
+        'Seeking a 4–6 month PFE internship starting February 2027 in AI, Machine Learning, Computer Vision, NLP/LLM, or Full Stack Python/React engineering.',
+      emailBtn: 'SEND EMAIL',
+      waBtn: 'WHATSAPP',
+      cvBtn: 'DOWNLOAD CV (PDF)',
+    },
+  },
+  fr: {
+    nav: {
+      about: '01. PROFIL',
+      projects: '02. PROJETS',
+      experience: '03. PARCOURS',
+      contact: '04. CONTACT',
+      downloadCv: 'TÉLÉCHARGER CV',
+    },
+    hero: {
+      badge: 'STAGE PFE 2027 • DISPONIBLE FÉV. 2027 (4–6 MOIS)',
+      firstName: 'ADIL',
+      lastName: 'CHAGRI',
+      role: 'INGÉNIEUR IA & DÉVELOPPEUR FULL STACK',
+      bio: "Étudiant en Master Systèmes d'Information & IA, je conçois des pipelines Deep Learning, des assistants NLP/LLM et des plateformes Full Stack en production.",
+      ctaWork: 'VOIR LES PROJETS',
+      ctaContact: 'ME CONTACTER',
+      stats: [
+        { value: '2E PLACE', label: 'RALLY IA MERZOGA 2026' },
+        { value: '33,23 dB', label: 'PSNR IRM U-NET' },
+        { value: '83,6%', label: 'DEEPGLOBE PIXEL ACC' },
+      ],
+    },
+    about: {
+      tag: '01 // ARCHITECTURE',
+      title: 'CONÇU POUR LA PRODUCTION',
+      p1: "Étudiant en Master Systèmes d'Information et Intelligence Artificielle à la FPK (2025–2027), après une Licence en IA et un BTS en Multimédia & Conception Web (Major de promotion).",
+      p2: "Du rehaussement d'IRM bas champ sous PyTorch à SPARK Academy / MAI Lab jusqu'aux systèmes web et workflows IA chez Atlas Ascenseur Maroc, je relie recherche appliquée et mise en production.",
+      stackTitle: 'STACK TECHNIQUE',
+    },
+    projects: {
+      tag: '02 // SYSTÈMES DÉPLOYÉS',
+      title: 'PROJETS SÉLECTIONNÉS',
+      viewBtn: 'VOIR DÉTAILS',
+      codeBtn: 'VOIR SUR GITHUB',
+      filters: [
+        { id: 'all', label: 'TOUS' },
+        { id: 'ai', label: 'IA / DL' },
+        { id: 'fullstack', label: 'FULL STACK' },
+        { id: 'data', label: 'DATA & BD' },
+      ],
+    },
+    experience: {
+      tag: '03 // PARCOURS',
+      title: 'EXPÉRIENCE & FORMATION',
+    },
+    contact: {
+      tag: '04 // CONNEXION',
+      title: 'CONSTRUISONS LA SUITE.',
+      subtitle:
+        'À la recherche d’un stage PFE de 4 à 6 mois dès février 2027 en IA, Machine Learning, Computer Vision, NLP/LLM ou Développement Full Stack Python/React.',
+      emailBtn: 'ENVOYER UN EMAIL',
+      waBtn: 'WHATSAPP',
+      cvBtn: 'TÉLÉCHARGER CV (PDF)',
+    },
+  },
+  ar: {
+    nav: {
+      about: '01. نبذة',
+      projects: '02. المشاريع',
+      experience: '03. المسار',
+      contact: '04. تواصل',
+      downloadCv: 'تحميل السيرة',
+    },
+    hero: {
+      badge: 'تدريب التخرج 2027 • متاح ابتداءً من فبراير 2027 (4–6 أشهر)',
+      firstName: 'عادل',
+      lastName: 'شاڭري',
+      role: 'مهندس ذكاء اصطناعي ومطور Full Stack',
+      bio: 'طالب ماستر في نظم المعلومات والذكاء الاصطناعي، أبني أنظمة التعلم العميق والمساعدات اللغوية ومنصات الويب الإنتاجية.',
+      ctaWork: 'استعراض المشاريع',
+      ctaContact: 'تواصل معي',
+      stats: [
+        { value: 'المركز 2', label: 'رالي الذكاء الاصطناعي مرزوݣة 2026' },
+        { value: '33.23 dB', label: 'تحسين صور الرنين U-Net' },
+        { value: '83.6%', label: 'دقة تجزئة صور الأقمار' },
+      ],
+    },
+    about: {
+      tag: '01 // البنية التقنية',
+      title: 'مصمم للإنتاج الحقيقي',
+      p1: 'أتابع حالياً دراسة الماستر في نظم المعلومات والذكاء الاصطناعي بكلية خريبكة (2025–2027) بعد الإجازة في الذكاء الاصطناعي والتفوق الأول في شهادة التقني العالي.',
+      p2: 'من أبحاث تحسين صور الرنين المغناطيسي بـ PyTorch في مختبر MAI إلى تطوير المنصات الرقمية وأتمتة الذكاء الاصطناعي في Atlas Ascenseur Maroc.',
+      stackTitle: 'المهارات التقنية',
+    },
+    projects: {
+      tag: '02 // الأنظمة المنجزة',
+      title: 'مشاريع مختارة',
+      viewBtn: 'التفاصيل',
+      codeBtn: 'الكود على GitHub',
+      filters: [
+        { id: 'all', label: 'الكل' },
+        { id: 'ai', label: 'ذكاء اصطناعي' },
+        { id: 'fullstack', label: 'ويب متكامل' },
+        { id: 'data', label: 'بيانات وقواعد' },
+      ],
+    },
+    experience: {
+      tag: '03 // المسار المهني',
+      title: 'الخبرات والتكوين',
+    },
+    contact: {
+      tag: '04 // تواصل مباشر',
+      title: 'لنصنع مشروعك القادم.',
+      subtitle:
+        'أبحث عن تدريب نهاية الدراسة (PFE) لمدة 4 إلى 6 أشهر ابتداءً من فبراير 2027 في الذكاء الاصطناعي أو تطوير الويب.',
+      emailBtn: 'إرسال بريد',
+      waBtn: 'واتساب',
+      cvBtn: 'تحميل السيرة الذاتية',
+    },
+  },
+};
+
+export const TECH_STACK = [
+  {
+    group: 'AI & Deep Learning',
+    items: ['PyTorch', 'TensorFlow / Keras', 'scikit-learn', 'Residual U-Net', 'DeepLabV3+', 'ResNet-50', 'OpenCV'],
+  },
+  {
+    group: 'NLP & Generative AI',
+    items: ['NLP / TALN', 'LLM (LLaMA)', 'Prompt Engineering', 'Monte Carlo Dropout', 'Multilingual Agents'],
+  },
+  {
+    group: 'Backend & Full Stack',
+    items: ['Python', 'FastAPI', 'REST APIs', 'WebSockets', 'Next.js', 'React', 'TypeScript', 'PHP 8'],
+  },
+  {
+    group: 'Data & Infrastructure',
+    items: ['PostgreSQL', 'Oracle 19c / PL-SQL', 'MySQL', 'Pandas / NumPy', 'Docker', 'Git / GitHub', 'Apache Spark', 'Kafka'],
+  },
+];
+
+export const PROJECTS = [
+  {
+    id: 'spark-mri',
+    num: '01',
+    category: 'ai',
+    badge: 'RESEARCH • MEDICAL IMAGING',
+    title: 'SPARK 2026 — Low-Field MRI Enhancement',
+    metric: '33.23 dB PSNR • 0.900 SSIM',
+    stack: ['PyTorch', 'Residual U-Net', 'Hybrid Loss', 'Monte Carlo Dropout'],
+    repo: 'https://github.com/Adilchagri/SPARK-2026',
+    summary: {
+      en: 'End-to-end 64 mT to 3 T MRI super-resolution pipeline built during SPARK Academy 2026 (CAMERA Africa / MAI Lab) with hybrid L1 + SSIM + Sobel gradient loss and epistemic uncertainty estimation.',
+      fr: "Pipeline complet de rehaussement d'IRM bas champ (64 mT vers 3 T) développé à SPARK Academy 2026 (CAMERA Africa / MAI Lab) avec perte hybride L1 + SSIM + Sobel et estimation d'incertitude par Monte Carlo Dropout.",
+      ar: 'نظام متكامل لتحسين صور الرنين المغناطيسي منخفض المجال باستخدام PyTorch وResidual U-Net مع تقدير عدم اليقين.',
+    },
+  },
+  {
+    id: 'anys-ai',
+    num: '02',
+    category: 'ai',
+    badge: '2ND PLACE • RALLY IA MERZOGA 2026',
+    title: 'ANYS — Multilingual Conversational AI',
+    metric: 'FR / AR / Darija • Real-Time',
+    stack: ['Python', 'FastAPI', 'LLaMA', 'NLP', 'REST API'],
+    repo: 'https://github.com/Adilchagri',
+    summary: {
+      en: 'Multilingual conversational assistant supporting French, Arabic, and Moroccan Darija, powered by an NLP pipeline and real-time hybrid scoring engine. Awarded 2nd place at Rally IA Merzoga 2026.',
+      fr: 'Assistant conversationnel multilingue (français, arabe, darija) intégrant un pipeline NLP et un moteur hybride de scoring en temps réel. Lauréat de la 2e place au Rally IA Merzoga 2026.',
+      ar: 'مساعد ذكي متعدد اللغات (الفرنسية والعربية والدارجة) حائز على المركز الثاني في رالي الذكاء الاصطناعي مرزوݣة 2026.',
+    },
+  },
+  {
+    id: 'codreal',
+    num: '03',
+    category: 'fullstack',
+    badge: 'SAAS • IN PRODUCTION',
+    title: 'CODReal — E-Commerce ROAS & AI SaaS',
+    metric: 'Full Stack + AI Advisor',
+    stack: ['Next.js', 'React', 'TypeScript', 'FastAPI', 'PostgreSQL'],
+    repo: 'https://github.com/Adilchagri/CODReal',
+    summary: {
+      en: 'SaaS analytics platform for COD e-commerce tracking real ROAS, orders, ad campaigns, and profitability with automated data integrations and an advisory AI assistant.',
+      fr: "Plateforme SaaS d'analyse e-commerce (COD) dédiée au suivi du ROAS réel, des commandes et de la rentabilité, avec intégrations de données et assistant IA consultatif.",
+      ar: 'منصة SaaS لتحليل التجارة الإلكترونية وحساب العائد الحقيقي مع مساعد ذكاء اصطناعي استشاري.',
+    },
+  },
+  {
+    id: 'deepglobe',
+    num: '04',
+    category: 'ai',
+    badge: 'COMPUTER VISION • GEOSPATIAL',
+    title: 'DeepGlobe — Satellite Segmentation',
+    metric: '83.6% Pixel Acc • 0.550 mIoU',
+    stack: ['PyTorch', 'DeepLabV3+', 'ResNet-50', 'OpenCV'],
+    repo: 'https://github.com/Adilchagri/Ml_Satelite_Segementation-',
+    summary: {
+      en: 'Semantic segmentation across 7 land-cover classes using DeepLabV3+ with a ResNet-50 backbone and combined Focal + Dice loss.',
+      fr: 'Segmentation sémantique de 7 catégories terrestres via DeepLabV3+ (ResNet-50) avec fonction de perte combinée Focal + Dice.',
+      ar: 'تجزئة دلالية لصور الأقمار الصناعية عبر 7 فئات باستخدام DeepLabV3+ وPyTorch.',
+    },
+  },
+  {
+    id: 'oracle-payments',
+    num: '05',
+    category: 'data',
+    badge: 'DATA ENGINEERING • ORACLE 19C',
+    title: 'Oracle Student Payment System',
+    metric: 'PL/SQL Triggers & Audit',
+    stack: ['Python', 'Oracle 19c', 'SQL', 'PL/SQL'],
+    repo: 'https://github.com/Adilchagri/Oracle-Student-Payment-System',
+    summary: {
+      en: 'Enterprise relational database architecture featuring audit triggers, stored procedures, analytical SQL queries, and automated CSV financial reporting.',
+      fr: 'Modélisation relationnelle avancée sous Oracle 19c avec triggers d’audit, procédures stockées, requêtes analytiques et génération de rapports CSV.',
+      ar: 'نظام تتبع المدفوعات الجامعية باستخدام Oracle 19c وPL/SQL مع تقارير تحليلية تلقائية.',
+    },
+  },
+  {
+    id: 'bytbazaare',
+    num: '06',
+    category: 'fullstack',
+    badge: 'FULL STACK • SECURITY',
+    title: 'BytBazaare — E-Commerce Platform',
+    metric: 'MVC • CSRF & Bcrypt',
+    stack: ['PHP 8', 'MySQL', 'JavaScript', 'MVC'],
+    repo: 'https://github.com/Adilchagri/bytbazaare',
+    summary: {
+      en: 'Full-stack e-commerce application with product catalog, multi-criteria filtering, cart, and admin dashboard secured with PDO prepared statements, CSRF tokens, and bcrypt.',
+      fr: "Application e-commerce Full Stack avec catalogue, filtres, panier et interface d'administration sécurisée par PDO, protection CSRF et hachage bcrypt.",
+      ar: 'تطبيق تجارة إلكترونية متكامل بـ PHP 8 وMySQL مع حماية CSRF وتشفير كلمات المرور.',
+    },
+  },
+];
+
+export const TIMELINE = [
+  {
+    period: 'Mar – Jun 2026',
+    type: 'EXP',
+    title: 'AI Research Intern – Medical Imaging & Deep Learning',
+    org: 'SPARK Academy 2026 – CAMERA Africa / MAI Lab',
+    detail: 'Low-field MRI enhancement (64 mT → 3 T) using Residual U-Net in PyTorch (33.23 dB PSNR, 0.900 SSIM) & Monte Carlo Dropout uncertainty.',
+  },
+  {
+    period: 'Aug 2025 – Sep 2026',
+    type: 'EXP',
+    title: 'Digital, Web & AI Solutions Consultant',
+    org: 'Atlas Ascenseur Maroc, Casablanca',
+    detail: 'Full Stack production web platform, relational business database architecture, and AI/API operational automation workflows.',
+  },
+  {
+    period: '2025 – 2027 (In Progress)',
+    type: 'EDU',
+    title: "Master's in Information Systems & Artificial Intelligence",
+    org: 'Faculté Polydisciplinaire de Khouribga (FPK)',
+    detail: 'Applied AI, Deep Learning, NLP/LLM, Big Data & Distributed Systems.',
+  },
+  {
+    period: '2024 – 2025',
+    type: 'EDU',
+    title: "Bachelor's (Licence) in Information Systems & AI",
+    org: 'Faculté Polydisciplinaire de Khouribga (FPK)',
+    detail: 'Vice President of Club Al Khawarizmi IT & Robotics (workshops for 50+ students).',
+  },
+  {
+    period: '2022 – 2024',
+    type: 'EDU',
+    title: 'BTS Multimedia & Web Design — Valedictorian',
+    org: 'Lycée Technique de Chichaoua',
+    detail: 'Mention Très Bien — Major de promotion.',
+  },
+];
