@@ -13,11 +13,16 @@ import {
 import { PORTFOLIO_COPY, PROJECTS, TECH_STACK, TIMELINE } from './data/portfolioData';
 import {
   MagneticCursor,
+  ScrambleText,
   SplitReveal,
   TelemetryPreloader,
   TiltCard,
-  WireframeGlobe,
 } from './components/MotionPrimitives';
+import {
+  InteractiveAIConsole,
+  NeuralFieldCanvas,
+  PipelineVisualizer,
+} from './components/InteractiveAI';
 
 export default function App() {
   const [lang, setLang] = useState('en');
@@ -34,6 +39,9 @@ export default function App() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
   const heroParallax = useTransform(scrollYProgress, [0, 0.25], [0, -70]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.25], [1, 0.96]);
+  const scrubLeft = useTransform(scrollYProgress, [0, 1], ['0%', '-18%']);
+  const scrubRight = useTransform(scrollYProgress, [0, 1], ['-18%', '0%']);
 
   const filteredProjects =
     filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
@@ -109,9 +117,13 @@ export default function App() {
         id="top"
         className="relative overflow-hidden border-b border-zinc-800/80 pt-10 pb-14 sm:pt-16 sm:pb-20"
       >
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(210,255,0,0.08),transparent_55%)]" />
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-8 lg:grid-cols-12">
-          <motion.div style={{ y: heroParallax }} className="lg:col-span-7 space-y-6">
+        <NeuralFieldCanvas />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(210,255,0,0.09),transparent_55%)]" />
+        <motion.div
+          style={{ scale: heroScale }}
+          className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-8 lg:grid-cols-12"
+        >
+          <motion.div style={{ y: heroParallax }} className="lg:col-span-6 space-y-6">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -202,42 +214,56 @@ export default function App() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 1.0 }}
-            className="lg:col-span-5 flex flex-col items-center justify-center relative"
+            initial={{ opacity: 0, scale: 0.92, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 1.0 }}
+            className="lg:col-span-6 relative"
           >
-            <div className="rounded-3xl border border-zinc-800/80 bg-[#111114]/80 p-6 backdrop-blur-sm">
-              <WireframeGlobe />
-              <div className="mt-2 flex items-center justify-between font-mono-tech text-[11px] text-zinc-500">
-                <span>MARRAKECH / KHOURIBGA, MA</span>
-                <span className="text-[#D2FF00]">ONLINE</span>
-              </div>
-            </div>
+            <InteractiveAIConsole />
           </motion.div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* KINETIC MARQUEE TICKER */}
+      {/* DUAL SCROLL-SCRUBBED KINETIC RIBBONS */}
       <div className="overflow-hidden border-b border-zinc-800 bg-[#D2FF00] py-2.5 text-[#0A0A0B]">
-        <div className="animate-marquee font-display text-lg sm:text-xl tracking-wider">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center gap-8 pr-8">
-              <span>PYTORCH & DEEP LEARNING</span>
-              <span>•</span>
-              <span>FASTAPI & PYTHON BACKEND</span>
-              <span>•</span>
-              <span>NLP & LLM AGENTS</span>
-              <span>•</span>
-              <span>NEXT.JS & TYPESCRIPT</span>
-              <span>•</span>
-              <span>COMPUTER VISION</span>
-              <span>•</span>
-              <span>STAGE PFE 2027</span>
-              <span>•</span>
-            </div>
-          ))}
-        </div>
+        <motion.div
+          style={{ x: scrubLeft }}
+          className="flex whitespace-nowrap font-display text-xl sm:text-2xl tracking-wider gap-8"
+        >
+          <span>PYTORCH & DEEP LEARNING</span>
+          <span>•</span>
+          <span>FASTAPI & PYTHON BACKEND</span>
+          <span>•</span>
+          <span>NLP & LLM AGENTS</span>
+          <span>•</span>
+          <span>NEXT.JS & TYPESCRIPT</span>
+          <span>•</span>
+          <span>COMPUTER VISION</span>
+          <span>•</span>
+          <span>STAGE PFE 2027</span>
+          <span>•</span>
+          <span>PYTORCH & DEEP LEARNING</span>
+          <span>•</span>
+          <span>FASTAPI & PYTHON BACKEND</span>
+        </motion.div>
+      </div>
+      <div className="overflow-hidden border-b border-zinc-800 bg-[#121216] py-2 text-zinc-400">
+        <motion.div
+          style={{ x: scrubRight }}
+          className="flex whitespace-nowrap font-mono-tech text-xs tracking-[0.25em] gap-8"
+        >
+          <span>33.23 dB PSNR MRI U-NET</span>
+          <span>//</span>
+          <span>2ND PLACE RALLY IA MERZOGA 2026</span>
+          <span>//</span>
+          <span>83.6% PIXEL ACC DEEPGLOBE</span>
+          <span>//</span>
+          <span>AVAILABLE FEBRUARY 2027</span>
+          <span>//</span>
+          <span>33.23 dB PSNR MRI U-NET</span>
+          <span>//</span>
+          <span>2ND PLACE RALLY IA MERZOGA 2026</span>
+        </motion.div>
       </div>
 
       {/* SECTION 01: ABOUT & STACK */}
@@ -254,7 +280,8 @@ export default function App() {
             <p className="text-zinc-400 leading-relaxed">{t.about.p2}</p>
           </div>
 
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 space-y-6">
+            <PipelineVisualizer />
             <div className="font-mono-tech text-xs text-zinc-400">{t.about.stackTitle}</div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {TECH_STACK.map((cat, idx) => (
@@ -334,7 +361,7 @@ export default function App() {
                       <span>{proj.badge}</span>
                     </div>
                     <h3 className="text-xl font-bold text-[#F4F4F0] group-hover:text-[#D2FF00] transition-colors">
-                      {proj.title}
+                      <ScrambleText text={proj.title} />
                     </h3>
                     <div className="mt-2 inline-flex items-center gap-1.5 rounded bg-[#D2FF00]/10 px-2 py-0.5 font-mono-tech text-[11px] text-[#D2FF00]">
                       <Sparkles className="h-3 w-3" />

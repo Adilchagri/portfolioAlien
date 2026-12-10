@@ -111,14 +111,20 @@ export function SplitReveal({ children, delay = 0, className = '' }) {
 
 export function TiltCard({ children, className = '', onClick }) {
   const ref = useRef(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, mx: 50, my: 50, active: false });
 
   const handleMove = (e) => {
     if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -py * 7, ry: px * 7 });
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: -(py - 0.5) * 9,
+      ry: (px - 0.5) * 9,
+      mx: px * 100,
+      my: py * 100,
+      active: true,
+    });
   };
 
   return (
@@ -126,15 +132,49 @@ export function TiltCard({ children, className = '', onClick }) {
       ref={ref}
       onClick={onClick}
       onMouseMove={handleMove}
-      onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
+      onMouseLeave={() => setTilt((t) => ({ ...t, rx: 0, ry: 0, active: false }))}
       animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
-      transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-      style={{ transformStyle: 'preserve-3d' }}
+      transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+      style={{
+        transformStyle: 'preserve-3d',
+        backgroundImage: tilt.active
+          ? `radial-gradient(280px circle at ${tilt.mx}% ${tilt.my}%, rgba(210, 255, 0, 0.14), transparent 70%)`
+          : undefined,
+      }}
       className={className}
       data-cursor="pointer"
     >
       {children}
     </motion.div>
+  );
+}
+
+const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%';
+
+export function ScrambleText({ text, className = '' }) {
+  const [display, setDisplay] = useState(text);
+
+  const trigger = () => {
+    let step = 0;
+    const interval = setInterval(() => {
+      setDisplay(
+        text
+          .split('')
+          .map((ch, i) => (ch === ' ' || i < step ? text[i] : CHARS[Math.floor(Math.random() * CHARS.length)]))
+          .join('')
+      );
+      step += 0.65;
+      if (step >= text.length) {
+        setDisplay(text);
+        clearInterval(interval);
+      }
+    }, 24);
+  };
+
+  return (
+    <span onMouseEnter={trigger} className={className}>
+      {display}
+    </span>
   );
 }
 
