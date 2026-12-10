@@ -23,6 +23,7 @@ import {
   TelemetryPreloader,
 } from './components/MotionPrimitives';
 import { InteractiveAIConsole, LandoHeroPortrait, NeuralFieldCanvas } from './components/InteractiveAI';
+import { ProjectVisual } from './components/ProjectVisuals';
 
 const JOURNEY_CARDS = [
   { loc: 'CHICHAOUA, 2024', title: 'BTS Valedictorian', sub: 'Major de Promotion • Mention Très Bien', color: false },
@@ -470,47 +471,54 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {PROJECTS.map((proj, idx) => (
               <motion.div
                 key={proj.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 36, clipPath: 'inset(0 0 18% 0)' }}
+                whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)' }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -8 }}
                 onClick={() => setSelectedProject(proj)}
-                className={`chamfer-card group cursor-pointer border border-zinc-800 bg-[#0E141B] p-6 transition-all hover:border-[#00F5D4] ${
-                  idx % 3 === 1 ? 'lg:translate-y-4' : ''
+                className={`chamfer-card group cursor-pointer border border-zinc-800 bg-[#0E141B] p-5 flex flex-col justify-between transition-all hover:border-[#00F5D4] hover:shadow-[0_0_35px_rgba(0,245,212,0.14)] ${
+                  idx % 3 === 1 ? 'lg:translate-y-5' : ''
                 }`}
                 data-cursor="pointer"
               >
-                <div className="flex items-center justify-between font-mono-tech text-[11px] text-zinc-400">
-                  <span className="text-[#00F5D4] font-bold">{proj.num}</span>
-                  <span>{proj.badge}</span>
+                <div>
+                  <div className="flex items-center justify-between font-mono-tech text-[11px] text-zinc-400 mb-3">
+                    <span className="text-[#00F5D4] font-bold">{proj.num}</span>
+                    <span>{proj.badge}</span>
+                  </div>
+
+                  <ProjectVisual projectId={proj.id} />
+
+                  <h3 className="mt-4 text-xl font-bold text-[#F3F5F7] group-hover:text-[#00F5D4] transition-colors">
+                    <ScrambleText text={proj.title} />
+                  </h3>
+
+                  <p className="mt-2.5 text-sm text-zinc-300 leading-relaxed line-clamp-2">
+                    {proj.story?.impact || proj.summary[lang] || proj.summary.en}
+                  </p>
                 </div>
 
-                <h3 className="mt-4 text-xl font-bold text-[#F3F5F7] group-hover:text-[#00F5D4] transition-colors">
-                  <ScrambleText text={proj.title} />
-                </h3>
+                <div className="mt-5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {proj.stack.map((s) => (
+                      <span
+                        key={s}
+                        className="bg-[#080B0F] px-2.5 py-0.5 font-mono-tech text-[11px] text-zinc-300"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
 
-                <p className="mt-3 text-sm text-zinc-400 leading-relaxed line-clamp-3">
-                  {proj.summary[lang] || proj.summary.en}
-                </p>
-
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {proj.stack.map((s) => (
-                    <span
-                      key={s}
-                      className="bg-[#080B0F] px-2.5 py-0.5 font-mono-tech text-[11px] text-zinc-300"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-6 flex items-center justify-between pt-3 border-t border-zinc-800/80 font-mono-tech text-xs">
-                  <span className="text-[#00F5D4] font-bold">{proj.metric}</span>
-                  <ArrowUpRight className="h-4 w-4 text-zinc-400 group-hover:text-[#00F5D4]" />
+                  <div className="mt-4 flex items-center justify-between pt-3 border-t border-zinc-800/80 font-mono-tech text-xs">
+                    <span className="text-[#00F5D4] font-bold">READ STORY</span>
+                    <ArrowUpRight className="h-4 w-4 text-zinc-400 group-hover:text-[#00F5D4] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -727,13 +735,36 @@ export default function App() {
               <span className="font-mono-tech text-xs text-[#00F5D4]">
                 {selectedProject.num} // {selectedProject.badge}
               </span>
-              <h3 className="mt-2 text-2xl font-bold">{selectedProject.title}</h3>
-              <div className="mt-2 inline-block bg-[#00F5D4]/15 px-2.5 py-1 font-mono-tech text-xs text-[#00F5D4]">
-                {selectedProject.metric}
-              </div>
-              <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
-                {selectedProject.summary[lang] || selectedProject.summary.en}
-              </p>
+              <h3 className="mt-2 mb-4 text-2xl font-bold">{selectedProject.title}</h3>
+
+              <ProjectVisual projectId={selectedProject.id} />
+
+              {selectedProject.story ? (
+                <div className="mt-5 space-y-3 text-sm leading-relaxed">
+                  <div>
+                    <span className="font-mono-tech text-[10px] font-bold text-[#00F5D4]">
+                      01 // THE CHALLENGE
+                    </span>
+                    <p className="text-zinc-300 mt-0.5">{selectedProject.story.challenge}</p>
+                  </div>
+                  <div>
+                    <span className="font-mono-tech text-[10px] font-bold text-[#00F5D4]">
+                      02 // THE ARCHITECTURE
+                    </span>
+                    <p className="text-zinc-300 mt-0.5">{selectedProject.story.solution}</p>
+                  </div>
+                  <div>
+                    <span className="font-mono-tech text-[10px] font-bold text-[#00F5D4]">
+                      03 // THE IMPACT
+                    </span>
+                    <p className="text-zinc-100 font-medium mt-0.5">{selectedProject.story.impact}</p>
+                  </div>
+                </div>
+              ) : (
+                <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
+                  {selectedProject.summary[lang] || selectedProject.summary.en}
+                </p>
+              )}
 
               <div className="mt-5 flex flex-wrap gap-2">
                 {selectedProject.stack.map((s) => (

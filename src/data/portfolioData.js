@@ -195,6 +195,11 @@ export const PROJECTS = [
     metric: '33.23 dB PSNR • 0.900 SSIM',
     stack: ['PyTorch', 'Residual U-Net', 'Hybrid Loss', 'Monte Carlo Dropout'],
     repo: 'https://github.com/Adilchagri/SPARK-2026',
+    story: {
+      challenge: 'Low-field 64 mT MRI scanners are affordable for rural clinics across Africa, but produce noisy, low-resolution scans compared to 3 T hospital machines.',
+      solution: 'Engineered a PyTorch Residual U-Net trained with a custom hybrid loss (L1 + SSIM + Sobel edge gradient) plus Monte Carlo Dropout to quantify epistemic uncertainty.',
+      impact: 'Achieved 33.23 dB PSNR and 0.900 SSIM on real paired clinical MRI volumes, giving clinicians sharper scans with confidence maps.',
+    },
     summary: {
       en: 'End-to-end 64 mT to 3 T MRI super-resolution pipeline built during SPARK Academy 2026 (CAMERA Africa / MAI Lab) with hybrid L1 + SSIM + Sobel gradient loss and epistemic uncertainty estimation.',
       fr: "Pipeline complet de rehaussement d'IRM bas champ (64 mT vers 3 T) développé à SPARK Academy 2026 (CAMERA Africa / MAI Lab) avec perte hybride L1 + SSIM + Sobel et estimation d'incertitude par Monte Carlo Dropout.",
@@ -210,6 +215,11 @@ export const PROJECTS = [
     metric: 'FR / AR / Darija • Real-Time',
     stack: ['Python', 'FastAPI', 'LLaMA', 'NLP', 'REST API'],
     repo: 'https://github.com/Adilchagri',
+    story: {
+      challenge: 'Most AI assistants fail when Moroccan users code-switch naturally between French, Arabic, and Darija in the same sentence.',
+      solution: 'Built a FastAPI + LLaMA conversational pipeline paired with a custom NLP preprocessing layer and real-time hybrid scoring engine.',
+      impact: 'Won 2nd Place at Rally IA Merzoga 2026 by delivering accurate, low-latency multilingual responses under live competition pressure.',
+    },
     summary: {
       en: 'Multilingual conversational assistant supporting French, Arabic, and Moroccan Darija, powered by an NLP pipeline and real-time hybrid scoring engine. Awarded 2nd place at Rally IA Merzoga 2026.',
       fr: 'Assistant conversationnel multilingue (français, arabe, darija) intégrant un pipeline NLP et un moteur hybride de scoring en temps réel. Lauréat de la 2e place au Rally IA Merzoga 2026.',
@@ -225,6 +235,11 @@ export const PROJECTS = [
     metric: 'Full Stack + AI Advisor',
     stack: ['Next.js', 'React', 'TypeScript', 'FastAPI', 'PostgreSQL'],
     repo: 'https://github.com/Adilchagri/CODReal',
+    story: {
+      challenge: 'Cash-on-Delivery (COD) e-commerce merchants in Morocco lose money when ad platforms report inflated ROAS without factoring in delivery & return rates.',
+      solution: 'Architected a Next.js + TypeScript + FastAPI SaaS backed by Supabase/PostgreSQL that computes true net profit and embeds an AI financial advisor.',
+      impact: 'Gives e-commerce teams real-time visibility into campaign profitability, order statuses, and automated scaling recommendations.',
+    },
     summary: {
       en: 'SaaS analytics platform for COD e-commerce tracking real ROAS, orders, ad campaigns, and profitability with automated data integrations and an advisory AI assistant.',
       fr: "Plateforme SaaS d'analyse e-commerce (COD) dédiée au suivi du ROAS réel, des commandes et de la rentabilité, avec intégrations de données et assistant IA consultatif.",
@@ -240,6 +255,11 @@ export const PROJECTS = [
     metric: '83.6% Pixel Acc • 0.550 mIoU',
     stack: ['PyTorch', 'DeepLabV3+', 'ResNet-50', 'OpenCV'],
     repo: 'https://github.com/Adilchagri/Ml_Satelite_Segementation-',
+    story: {
+      challenge: 'High-resolution satellite imagery suffers from severe class imbalance between urban zones, agriculture, water, and barren land.',
+      solution: 'Trained DeepLabV3+ with a ResNet-50 backbone in PyTorch using a combined Focal + Dice loss and OpenCV tile augmentation.',
+      impact: 'Reached 83.6% Pixel Accuracy and 0.550 Mean IoU across 7 land-cover classes for automated geospatial mapping.',
+    },
     summary: {
       en: 'Semantic segmentation across 7 land-cover classes using DeepLabV3+ with a ResNet-50 backbone and combined Focal + Dice loss.',
       fr: 'Segmentation sémantique de 7 catégories terrestres via DeepLabV3+ (ResNet-50) avec fonction de perte combinée Focal + Dice.',
@@ -255,6 +275,11 @@ export const PROJECTS = [
     metric: 'PL/SQL Triggers & Audit',
     stack: ['Python', 'Oracle 19c', 'SQL', 'PL/SQL'],
     repo: 'https://github.com/Adilchagri/Oracle-Student-Payment-System',
+    story: {
+      challenge: 'Manual university tuition tracking leads to reconciliation errors, missing audit trails, and slow end-of-month financial reporting.',
+      solution: 'Designed a normalized Oracle 19c schema with PL/SQL audit triggers, stored procedures, analytical SQL views, and Python CSV automation.',
+      impact: 'Eliminated manual reconciliation bottlenecks with tamper-evident audit logs and instant analytical reports.',
+    },
     summary: {
       en: 'Enterprise relational database architecture featuring audit triggers, stored procedures, analytical SQL queries, and automated CSV financial reporting.',
       fr: 'Modélisation relationnelle avancée sous Oracle 19c avec triggers d’audit, procédures stockées, requêtes analytiques et génération de rapports CSV.',
@@ -270,6 +295,11 @@ export const PROJECTS = [
     metric: 'MVC • CSRF & Bcrypt',
     stack: ['PHP 8', 'MySQL', 'JavaScript', 'MVC'],
     repo: 'https://github.com/Adilchagri/bytbazaare',
+    story: {
+      challenge: 'Building a fast, zero-framework e-commerce platform from scratch without exposing customer data to SQL injection or CSRF attacks.',
+      solution: 'Implemented a clean MVC architecture in PHP 8 & MySQL with PDO prepared statements, CSRF token validation, and bcrypt password hashing.',
+      impact: 'Delivered a responsive catalog, dynamic search/filtering, persistent cart, and hardened admin dashboard.',
+    },
     summary: {
       en: 'Full-stack e-commerce application with product catalog, multi-criteria filtering, cart, and admin dashboard secured with PDO prepared statements, CSRF tokens, and bcrypt.',
       fr: "Application e-commerce Full Stack avec catalogue, filtres, panier et interface d'administration sécurisée par PDO, protection CSRF et hachage bcrypt.",
