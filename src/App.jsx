@@ -196,7 +196,7 @@ export default function App() {
       {/* 01 // STICKY HERO WITH NEURAL WEBGL CANVAS & CHAMFERED TELEMETRY */}
       <section
         id="top"
-        className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#F3F5F7] bg-contours-light pt-20 pb-8"
+        className="relative z-10 flex min-h-screen flex-col justify-between overflow-hidden bg-[#F3F5F7]/85 bg-contours-light pt-20 pb-8"
       >
         {!heroLocked && <NeuralFieldCanvas />}
 
@@ -254,7 +254,7 @@ export default function App() {
       {/* 02 // MANIFESTO STATEMENT (MIDNIGHT SLATE + BLOCK WIPE REVEALS) */}
       <section
         id="manifesto"
-        className="bg-[#0E141B] bg-contours-dark py-24 sm:py-32 text-[#F3F5F7]"
+        className="relative z-10 bg-[#0E141B]/90 bg-contours-dark py-24 sm:py-32 text-[#F3F5F7]"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-8">
           <div className="text-center">
@@ -350,7 +350,7 @@ export default function App() {
       </section>
 
       {/* 03 // HORIZONTAL SCROLL STORY TRACK (TITANIUM MIST) */}
-      <section ref={trackRef} className="relative h-[220vh] bg-[#E2E7EC] text-[#0E141B]">
+      <section ref={trackRef} className="relative z-10 h-[220vh] bg-[#E2E7EC]/85 text-[#0E141B]">
         <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-8 mb-6 flex items-center justify-between">
             <span className="font-mono-tech text-xs font-bold tracking-widest">
@@ -413,7 +413,7 @@ export default function App() {
       </section>
 
       {/* 04 // DUAL DOMAIN SPLIT (AI RESEARCH / FULL STACK) */}
-      <section className="bg-[#F3F5F7] py-20 sm:py-28 border-y border-[#0E141B]/10">
+      <section className="relative z-10 bg-[#F3F5F7]/85 py-20 sm:py-28 border-y border-[#0E141B]/10">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-8 md:grid-cols-2">
           <div className="relative border border-[#0E141B]/15 bg-white p-8 sm:p-12 flex flex-col justify-between min-h-[280px]">
             <div>
@@ -470,7 +470,7 @@ export default function App() {
       </section>
 
       {/* 05 // DEPLOYED SYSTEMS HALL OF FAME (VOID OBSIDIAN + CHAMFERED GRID) */}
-      <section id="systems" className="bg-[#080B0F] py-24 sm:py-32 text-[#F3F5F7]">
+      <section id="systems" className="relative z-10 bg-[#080B0F]/90 py-24 sm:py-32 text-[#F3F5F7]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-14">
             <div>
@@ -583,7 +583,7 @@ export default function App() {
       </section>
 
       {/* 06 // INTERACTIVE AI CONSOLE SHOWCASE */}
-      <section id="console" className="bg-[#F3F5F7] bg-contours-light py-20 sm:py-28">
+      <section id="console" className="relative z-10 bg-[#F3F5F7]/85 bg-contours-light py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-5">
             <span className="font-mono-tech text-xs font-bold text-[#00A896]">
@@ -619,7 +619,7 @@ export default function App() {
       </section>
 
       {/* 07 // TECH ECOSYSTEM & DUAL-DIRECTION MARQUEE */}
-      <section className="relative overflow-hidden bg-[#E2E7EC] py-20">
+      <section className="relative z-10 overflow-hidden bg-[#E2E7EC]/85 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-8 relative">
           <div className="pointer-events-none font-serif-editorial italic text-7xl sm:text-9xl text-[#00F5D4]/60 -rotate-3 select-none">
             Tech Stack
@@ -650,7 +650,7 @@ export default function App() {
       </section>
 
       {/* 08 // RADIAL FAN-OUT EXPERIENCE & ACHIEVEMENTS */}
-      <section id="experience" ref={fanRef} className="bg-[#F3F5F7] py-24 sm:py-32 overflow-hidden">
+      <section id="experience" ref={fanRef} className="relative z-10 bg-[#F3F5F7]/85 py-24 sm:py-32 overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-8">
           <span className="font-mono-tech text-xs font-bold text-[#00A896]">
             08 // TRACK RECORD
@@ -676,7 +676,7 @@ export default function App() {
       </section>
 
       {/* 09 // NOTCHED CYAN-FRAMED FOOTER */}
-      <footer id="contact" className="bg-[#00F5D4] p-3 sm:p-5 text-[#F3F5F7]">
+      <footer id="contact" className="relative z-10 bg-[#00F5D4]/95 p-3 sm:p-5 text-[#F3F5F7]">
         <div className="relative mx-auto max-w-7xl bg-[#0E141B] bg-contours-dark px-6 py-16 sm:px-12 sm:py-20">
           {/* Top-center notch */}
           <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-b-xl bg-[#00F5D4] px-6 py-1 font-mono-tech text-[11px] font-bold text-[#080B0F]">

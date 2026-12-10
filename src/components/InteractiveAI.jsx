@@ -61,8 +61,8 @@ export function GlobalShaderBackground() {
           vec3 teal = vec3(0.0, 0.55, 0.58);
           vec3 col = mix(teal, cyan, 0.5 + 0.5 * sin(uTime * 0.4 + uScroll * 4.0));
 
-          float glow = exp(-dist * 2.8) * 0.28;
-          float alpha = (1.0 - contour) * 0.14 + glow;
+          float glow = exp(-dist * 2.8) * 0.2;
+          float alpha = (1.0 - contour) * 0.11 + glow;
           gl_FragColor = vec4(col, alpha);
         }
       `,
@@ -113,7 +113,7 @@ export function GlobalShaderBackground() {
     };
   }, []);
 
-  return <div ref={mountRef} className="pointer-events-none fixed inset-0 z-[15]" />;
+  return <div ref={mountRef} className="pointer-events-none fixed inset-0 z-0" />;
 }
 
 export function NeuralFieldCanvas() {
