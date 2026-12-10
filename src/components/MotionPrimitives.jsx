@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 
@@ -128,7 +128,7 @@ export function BlockWipeReveal({
 }
 
 /**
- * Rolling SplitText button on hover
+ * Magnetic Pull + Rolling SplitText button on hover
  */
 export function RollingButton({
   href,
@@ -138,6 +138,24 @@ export function RollingButton({
   className = '',
   icon,
 }) {
+  const btnRef = useRef(null);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 320, damping: 20 });
+  const sy = useSpring(my, { stiffness: 320, damping: 20 });
+
+  const handleMove = (e) => {
+    if (!btnRef.current) return;
+    const rect = btnRef.current.getBoundingClientRect();
+    mx.set((e.clientX - (rect.left + rect.width / 2)) * 0.25);
+    my.set((e.clientY - (rect.top + rect.height / 2)) * 0.25);
+  };
+
+  const handleLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
   const inner = (
     <span className="relative inline-flex items-center gap-2 overflow-hidden h-5">
       <span className="inline-flex items-center gap-2 transition-transform duration-300 ease-[cubic-bezier(0.65,0.05,0,1)] group-hover:-translate-y-full">
@@ -156,7 +174,11 @@ export function RollingButton({
 
   if (href) {
     return (
-      <a
+      <motion.a
+        ref={btnRef}
+        style={{ x: sx, y: sy }}
+        onMouseMove={handleMove}
+        onMouseLeave={handleLeave}
         href={href}
         download={download}
         target={href.startsWith('http') ? '_blank' : undefined}
@@ -164,18 +186,22 @@ export function RollingButton({
         className={`group inline-flex items-center justify-center ${className}`}
       >
         {inner}
-      </a>
+      </motion.a>
     );
   }
 
   return (
-    <button
+    <motion.button
+      ref={btnRef}
+      style={{ x: sx, y: sy }}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
       type="button"
       onClick={onClick}
       className={`group inline-flex items-center justify-center ${className}`}
     >
       {inner}
-    </button>
+    </motion.button>
   );
 }
 

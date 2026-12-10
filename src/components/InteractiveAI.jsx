@@ -3,6 +3,119 @@ import { motion, AnimatePresence } from 'framer-motion';
 import * as THREE from 'three';
 import { Cpu, Play, Terminal } from 'lucide-react';
 
+/**
+ * Persistent full-website WebGL GLSL Shader Background (reacts to time, cursor, and scroll)
+ */
+export function GlobalShaderBackground() {
+  const mountRef = useRef(null);
+
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!container) return;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    container.appendChild(renderer.domElement);
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+      uScroll: { value: 0 },
+      uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+    };
+
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec2 uMouse;
+        uniform float uScroll;
+        uniform vec2 uRes;
+        varying vec2 vUv;
+
+        void main() {
+          vec2 uv = vUv;
+          float aspect = uRes.x / max(uRes.y, 1.0);
+          vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+          vec2 m = (uMouse - 0.5) * vec2(aspect, 1.0);
+
+          float dist = length(p - m);
+          float ripple = sin(dist * 14.0 - uTime * 2.2) * exp(-dist * 2.4);
+
+          float wave1 = sin(p.x * 4.5 + uTime * 0.45 + uScroll * 6.0) * cos(p.y * 4.0 - uTime * 0.35);
+          float wave2 = sin((p.x + p.y) * 6.0 - uTime * 0.6 + ripple * 2.5);
+          float contour = smoothstep(0.12, 0.16, abs(fract((wave1 + wave2) * 1.4) - 0.5));
+
+          vec3 cyan = vec3(0.0, 0.96, 0.83);
+          vec3 teal = vec3(0.0, 0.55, 0.58);
+          vec3 col = mix(teal, cyan, 0.5 + 0.5 * sin(uTime * 0.4 + uScroll * 4.0));
+
+          float glow = exp(-dist * 2.8) * 0.28;
+          float alpha = (1.0 - contour) * 0.14 + glow;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    });
+
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+    scene.add(quad);
+
+    let targetX = 0.5;
+    let targetY = 0.5;
+    const onMove = (e) => {
+      targetX = e.clientX / window.innerWidth;
+      targetY = 1.0 - e.clientY / window.innerHeight;
+    };
+    const onScroll = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      uniforms.uScroll.value = window.scrollY / maxScroll;
+    };
+    const onResize = () => {
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      uniforms.uRes.value.set(window.innerWidth, window.innerHeight);
+    };
+
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+
+    const clock = new THREE.Clock();
+    let raf;
+    const animate = () => {
+      raf = requestAnimationFrame(animate);
+      uniforms.uTime.value = clock.getElapsedTime();
+      uniforms.uMouse.value.x += (targetX - uniforms.uMouse.value.x) * 0.08;
+      uniforms.uMouse.value.y += (targetY - uniforms.uMouse.value.y) * 0.08;
+      renderer.render(scene, camera);
+    };
+    animate();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      renderer.dispose();
+      if (container.contains(renderer.domElement)) {
+        container.removeChild(renderer.domElement);
+      }
+    };
+  }, []);
+
+  return <div ref={mountRef} className="pointer-events-none fixed inset-0 z-[15]" />;
+}
+
 export function NeuralFieldCanvas() {
   const mountRef = useRef(null);
 

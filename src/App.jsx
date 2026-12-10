@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
 import { motion, AnimatePresence, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   ArrowRight,
@@ -22,7 +23,7 @@ import {
   ScrambleText,
   TelemetryPreloader,
 } from './components/MotionPrimitives';
-import { InteractiveAIConsole, LandoHeroPortrait, NeuralFieldCanvas } from './components/InteractiveAI';
+import { GlobalShaderBackground, InteractiveAIConsole, LandoHeroPortrait, NeuralFieldCanvas } from './components/InteractiveAI';
 import { ProjectVisual } from './components/ProjectVisuals';
 
 const JOURNEY_CARDS = [
@@ -79,6 +80,23 @@ export default function App() {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
 
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+    });
+    let raf;
+    const tick = (time) => {
+      lenis.raf(time);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      lenis.destroy();
+    };
+  }, []);
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
 
@@ -106,6 +124,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F3F5F7] text-[#0E141B] relative">
+      <GlobalShaderBackground />
       <TelemetryPreloader />
       <MagneticCursor />
       <FullScreenMenu
@@ -479,6 +498,7 @@ export default function App() {
                 <motion.div
                   key={proj.id}
                   layout
+                  layoutId={isOpen ? `system-card-${proj.id}` : undefined}
                   onMouseEnter={() => setActiveBlade(idx)}
                   onClick={() => {
                     if (isOpen) {
@@ -752,10 +772,11 @@ export default function App() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
           >
             <motion.div
-              initial={{ scale: 0.92, y: 20, opacity: 0 }}
-              animate={{ scale: 1, y: 0, opacity: 1 }}
-              exit={{ scale: 0.94, y: 12, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+              layoutId={`system-card-${selectedProject.id}`}
+              initial={{ opacity: 0.9 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 26 }}
               onClick={(e) => e.stopPropagation()}
               className="chamfer-card relative w-full max-w-xl border border-[#00F5D4]/40 bg-[#0E141B] p-6 sm:p-8 text-[#F3F5F7]"
             >
