@@ -22,7 +22,7 @@ import {
   ScrambleText,
   TelemetryPreloader,
 } from './components/MotionPrimitives';
-import { InteractiveAIConsole, NeuralFieldCanvas } from './components/InteractiveAI';
+import { InteractiveAIConsole, LandoHeroPortrait, NeuralFieldCanvas } from './components/InteractiveAI';
 
 const JOURNEY_CARDS = [
   { loc: 'CHICHAOUA, 2024', title: 'BTS Valedictorian', sub: 'Major de Promotion • Mention Très Bien', color: false },
@@ -186,21 +186,25 @@ export default function App() {
           </span>
         </div>
 
-        <div className="relative z-10 mx-auto my-auto max-w-7xl px-4 text-center sm:px-8">
-          <div className="font-mono-tech text-xs font-bold tracking-[0.25em] text-[#0E141B]/65 mb-4">
+        <div className="relative z-10 mx-auto my-auto max-w-7xl px-4 text-center sm:px-8 flex flex-col items-center">
+          <div className="font-mono-tech text-xs font-bold tracking-[0.25em] text-[#0E141B]/65 mb-2">
             MASTER IA & SI • FPK • SINCE 2024
           </div>
 
-          <h1 className="font-display text-[15vw] sm:text-[9.5rem] lg:text-[11.5rem] leading-[0.86] tracking-tight text-[#0E141B]">
+          <h1 className="font-display text-[13vw] sm:text-[7.5rem] lg:text-[9rem] leading-[0.86] tracking-tight text-[#0E141B]">
             {t.hero.firstName}{' '}
             <span className="font-serif-editorial italic font-normal text-[#00A896]">
               {t.hero.lastName}
             </span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl font-mono-tech text-xs sm:text-sm font-semibold tracking-widest text-[#0E141B]/80">
+          <p className="mx-auto mt-2 max-w-2xl font-mono-tech text-[11px] sm:text-xs font-semibold tracking-widest text-[#0E141B]/75">
             {t.hero.role}
           </p>
+
+          <div className="mt-2">
+            <LandoHeroPortrait locked={heroLocked} />
+          </div>
         </div>
 
         {/* Bottom Chamfered Telemetry Card + Tap to Lock */}
@@ -572,9 +576,9 @@ export default function App() {
           </div>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center text-center lg:text-left">
-            <div className="lg:col-span-6 space-y-4">
+            <div className="lg:col-span-5 space-y-4">
               <BlockWipeReveal blockColor="#00F5D4">
-                <h2 className="font-display text-5xl sm:text-7xl leading-[0.88]">
+                <h2 className="font-display text-5xl sm:text-6xl leading-[0.88]">
                   ALWAYS{' '}
                   <span className="font-serif-editorial italic font-normal text-[#64DFDF]">
                     BUILDING
@@ -603,7 +607,17 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-3 space-y-2 font-mono-tech text-xs">
+            <div className="lg:col-span-3 flex justify-center">
+              <div className="chamfer-card h-56 w-44 overflow-hidden border border-[#00F5D4]/40 bg-[#F3F5F7]">
+                <img
+                  src="/adil-portrait.jpg"
+                  alt="Adil Chagri"
+                  className="h-full w-full object-cover object-top mix-blend-multiply"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-2 space-y-2 font-mono-tech text-xs">
               <div className="text-[#00F5D4] font-bold mb-3">SECTIONS</div>
               <button type="button" onClick={() => scrollTo('top')} className="block hover:text-[#00F5D4] mx-auto lg:mx-0">
                 HOME
@@ -619,7 +633,7 @@ export default function App() {
               </button>
             </div>
 
-            <div className="lg:col-span-3 space-y-2 font-mono-tech text-xs">
+            <div className="lg:col-span-2 space-y-2 font-mono-tech text-xs">
               <div className="text-[#00F5D4] font-bold mb-3">CONNECT</div>
               <a href="https://github.com/Adilchagri" target="_blank" rel="noreferrer" className="flex items-center justify-center lg:justify-start gap-2 hover:text-[#00F5D4]">
                 <Github className="h-3.5 w-3.5" /> GITHUB

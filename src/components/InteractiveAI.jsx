@@ -138,6 +138,109 @@ export function NeuralFieldCanvas() {
   return <div ref={mountRef} className="pointer-events-none absolute inset-0 opacity-75" />;
 }
 
+/**
+ * Lando Norris-style centered Hero Portrait with 3D mouse tilt + liquid-blob neural reveal
+ */
+export function LandoHeroPortrait({ locked = false }) {
+  const containerRef = useRef(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [blobs, setBlobs] = useState([]);
+
+  const handleMove = (e) => {
+    if (locked || !containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const px = ((e.clientX - rect.left) / rect.width) * 100;
+    const py = ((e.clientY - rect.top) / rect.height) * 100;
+
+    setTilt({
+      rx: -((py / 100) - 0.5) * 12,
+      ry: ((px / 100) - 0.5) * 12,
+    });
+
+    const id = `${Date.now()}-${Math.random()}`;
+    setBlobs((prev) => [...prev.slice(-9), { id, x: px, y: py, r: 16 + (prev.length % 3) * 5 }]);
+  };
+
+  useEffect(() => {
+    if (blobs.length === 0) return;
+    const timer = setTimeout(() => {
+      setBlobs((prev) => prev.slice(1));
+    }, 550);
+    return () => clearTimeout(timer);
+  }, [blobs]);
+
+  const clipPolygon =
+    blobs.length > 0
+      ? `circle(${blobs[blobs.length - 1].r}% at ${blobs[blobs.length - 1].x}% ${blobs[blobs.length - 1].y}%)`
+      : 'circle(0% at 50% 50%)';
+
+  return (
+    <div
+      ref={containerRef}
+      onMouseMove={handleMove}
+      onMouseLeave={() => {
+        setTilt({ rx: 0, ry: 0 });
+        setBlobs([]);
+      }}
+      style={{ perspective: 1100 }}
+      className="relative mx-auto flex h-[370px] w-[300px] sm:h-[470px] sm:w-[390px] items-end justify-center select-none"
+      data-cursor="pointer"
+    >
+      <motion.div
+        animate={{ rotateX: locked ? 0 : tilt.rx, rotateY: locked ? 0 : tilt.ry }}
+        transition={{ type: 'spring', stiffness: 190, damping: 22 }}
+        style={{ transformStyle: 'preserve-3d' }}
+        className="relative h-full w-full flex items-end justify-center"
+      >
+        {/* Base Studio Portrait blended seamlessly into Alabaster canvas */}
+        <img
+          src="/adil-portrait.jpg"
+          alt="Adil Chagri"
+          className="h-full w-full object-contain object-bottom mix-blend-multiply drop-shadow-[0_20px_35px_rgba(14,20,27,0.18)]"
+        />
+
+        {/* Lando-style Liquid-Blob Cyber Neural Reveal Layer */}
+        <div
+          style={{
+            clipPath: clipPolygon,
+            transition: 'clip-path 0.14s ease-out',
+          }}
+          className="pointer-events-none absolute inset-0 flex items-end justify-center overflow-hidden"
+        >
+          <img
+            src="/adil-portrait.jpg"
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-contain object-bottom contrast-150 saturate-0 invert brightness-95"
+          />
+          <div className="absolute inset-0 bg-[#00F5D4]/35 mix-blend-screen" />
+          <svg
+            viewBox="0 0 300 380"
+            className="absolute inset-0 h-full w-full opacity-55"
+            fill="none"
+          >
+            <circle cx="150" cy="145" r="95" stroke="#00F5D4" strokeWidth="1.2" strokeDasharray="5 5" />
+            <circle cx="150" cy="145" r="128" stroke="#00F5D4" strokeWidth="0.8" strokeDasharray="2 6" />
+            <path d="M40 145 H260 M150 30 V270" stroke="#00F5D4" strokeWidth="0.7" opacity="0.7" />
+          </svg>
+        </div>
+
+        {/* Trailing liquid rings */}
+        {blobs.map((b) => (
+          <motion.span
+            key={b.id}
+            initial={{ scale: 0.4, opacity: 0.7 }}
+            animate={{ scale: 1.5, opacity: 0 }}
+            transition={{ duration: 0.55 }}
+            style={{ left: `${b.x}%`, top: `${b.y}%` }}
+            className="pointer-events-none absolute h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00F5D4]/70"
+          />
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
 const CONSOLE_PROMPTS = [
   {
     id: 'fit',
