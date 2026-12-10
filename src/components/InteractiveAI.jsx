@@ -40,8 +40,8 @@ export function NeuralFieldCanvas() {
     const pointsGeo = new THREE.BufferGeometry();
     pointsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const pointsMat = new THREE.PointsMaterial({
-      color: 0xd2ff00,
-      size: 0.075,
+      color: 0x00f5d4,
+      size: 0.085,
       transparent: true,
       opacity: 0.9,
     });
@@ -53,9 +53,9 @@ export function NeuralFieldCanvas() {
     const lineGeo = new THREE.BufferGeometry();
     lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
     const lineMat = new THREE.LineBasicMaterial({
-      color: 0xd2ff00,
+      color: 0x00f5d4,
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.24,
     });
     const lines = new THREE.LineSegments(lineGeo, lineMat);
     scene.add(lines);
@@ -177,14 +177,14 @@ export function InteractiveAIConsole() {
   }, [current]);
 
   return (
-    <div className="rounded-3xl border border-zinc-800 bg-[#0E0E12]/90 p-5 sm:p-6 backdrop-blur-md shadow-[0_0_50px_rgba(210,255,0,0.07)]">
+    <div className="rounded-2xl border border-[#0E141B]/15 bg-[#080B0F] p-5 sm:p-6 text-[#F3F5F7] shadow-2xl">
       <div className="flex items-center justify-between border-b border-zinc-800 pb-3 mb-4">
-        <div className="flex items-center gap-2 font-mono-tech text-xs text-[#D2FF00]">
+        <div className="flex items-center gap-2 font-mono-tech text-xs text-[#00F5D4]">
           <Terminal className="h-4 w-4" />
           <span>ADIL_AI_AGENT // INTERACTIVE</span>
         </div>
-        <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] text-emerald-400">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+        <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] text-[#00F5D4]">
+          <span className="h-2 w-2 rounded-full bg-[#00F5D4] animate-ping" />
           INFERENCE READY
         </span>
       </div>
@@ -197,8 +197,8 @@ export function InteractiveAIConsole() {
             onClick={() => setActiveId(p.id)}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono-tech text-[11px] transition-all ${
               activeId === p.id
-                ? 'bg-[#D2FF00] font-bold text-[#0A0A0B]'
-                : 'border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:border-[#D2FF00]/60'
+                ? 'bg-[#00F5D4] font-bold text-[#080B0F]'
+                : 'border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:border-[#00F5D4]/60'
             }`}
           >
             <Play className="h-3 w-3" />
@@ -207,11 +207,11 @@ export function InteractiveAIConsole() {
         ))}
       </div>
 
-      <div className="min-h-[96px] rounded-xl border border-zinc-800/90 bg-[#070709] p-4 font-mono-tech text-xs leading-relaxed text-zinc-200">
-        <div className="text-[#D2FF00] mb-1.5">$ {current.cmd}</div>
+      <div className="min-h-[96px] rounded-xl border border-zinc-800/90 bg-[#05070A] p-4 font-mono-tech text-xs leading-relaxed text-zinc-200">
+        <div className="text-[#00F5D4] mb-1.5">$ {current.cmd}</div>
         <div>
           {typed}
-          <span className="inline-block w-2 h-3.5 bg-[#D2FF00] ml-1 animate-pulse align-middle" />
+          <span className="inline-block w-2 h-3.5 bg-[#00F5D4] ml-1 animate-pulse align-middle" />
         </div>
       </div>
     </div>
