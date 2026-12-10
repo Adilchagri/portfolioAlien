@@ -7,8 +7,7 @@ import {
   Linkedin,
   Mail,
   MessageCircle,
-  Sparkles,
-  X,
+  Terminal,
 } from 'lucide-react';
 import { PORTFOLIO_COPY, PROJECTS, TECH_STACK, TIMELINE } from './data/portfolioData';
 import {
@@ -16,20 +15,44 @@ import {
   ScrambleText,
   SplitReveal,
   TelemetryPreloader,
-  TiltCard,
 } from './components/MotionPrimitives';
-import {
-  InteractiveAIConsole,
-  NeuralFieldCanvas,
-  PipelineVisualizer,
-} from './components/InteractiveAI';
+import { NeuralFieldCanvas } from './components/InteractiveAI';
+
+function ProjectStageDiagram({ project }) {
+  const nodes = project.stack.slice(0, 4);
+  return (
+    <div className="mt-6 rounded-xl border border-zinc-800 bg-[#070709] p-4">
+      <div className="font-mono-tech text-[10px] text-zinc-500 mb-3">
+        SYSTEM PIPELINE // {project.id.toUpperCase()}
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        {nodes.map((n, i) => (
+          <div key={n} className="flex items-center gap-2">
+            <motion.div
+              initial={{ scale: 0.85, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: i * 0.07 }}
+              className="rounded-md border border-[#D2FF00]/40 bg-[#D2FF00]/10 px-2.5 py-1 font-mono-tech text-xs text-[#D2FF00]"
+            >
+              {n}
+            </motion.div>
+            {i < nodes.length - 1 && (
+              <span className="font-mono-tech text-xs text-zinc-600">→</span>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
   const [lang, setLang] = useState('en');
-  const [filter, setFilter] = useState('all');
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [activeProjIdx, setActiveProjIdx] = useState(0);
+  const [activePipeline, setActivePipeline] = useState(0);
 
   const t = PORTFOLIO_COPY[lang];
+  const activeProj = PROJECTS[activeProjIdx] || PROJECTS[0];
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -38,13 +61,11 @@ export default function App() {
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
-  const heroParallax = useTransform(scrollYProgress, [0, 0.25], [0, -70]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.25], [1, 0.96]);
-  const scrubLeft = useTransform(scrollYProgress, [0, 1], ['0%', '-18%']);
-  const scrubRight = useTransform(scrollYProgress, [0, 1], ['-18%', '0%']);
+  const heroParallax = useTransform(scrollYProgress, [0, 0.25], [0, -60]);
+  const scrubLeft = useTransform(scrollYProgress, [0, 1], ['0%', '-22%']);
 
-  const filteredProjects =
-    filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  const experiences = TIMELINE.filter((item) => item.type === 'EXP');
+  const education = TIMELINE.filter((item) => item.type === 'EDU');
 
   return (
     <div className="min-h-screen bg-[#0A0A0B] text-[#F4F4F0] relative">
@@ -57,8 +78,8 @@ export default function App() {
         className="fixed top-0 left-0 right-0 z-50 h-[3px] origin-left bg-[#D2FF00]"
       />
 
-      {/* Sticky Non-Overlapping Navbar */}
-      <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#0A0A0B]/85 backdrop-blur-md">
+      {/* Minimal Sticky Navbar */}
+      <header className="sticky top-0 z-40 border-b border-zinc-800/70 bg-[#0A0A0B]/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-8">
           <a
             href="#top"
@@ -67,7 +88,7 @@ export default function App() {
             ADIL <span className="text-[#D2FF00]">//</span> 27
           </a>
 
-          <nav className="hidden md:flex items-center gap-6 font-mono-tech text-xs text-zinc-400">
+          <nav className="hidden md:flex items-center gap-7 font-mono-tech text-xs text-zinc-400">
             <a href="#about" className="hover:text-[#D2FF00] transition-colors">
               {t.nav.about}
             </a>
@@ -112,60 +133,52 @@ export default function App() {
         </div>
       </header>
 
-      {/* HERO SECTION */}
+      {/* 00 // FULL-VIEWPORT HERO WITH 3D NEURAL FIELD */}
       <section
         id="top"
-        className="relative overflow-hidden border-b border-zinc-800/80 pt-10 pb-14 sm:pt-16 sm:pb-20"
+        className="relative flex min-h-[90vh] flex-col justify-between overflow-hidden bg-[#0A0A0B] pt-10 pb-8"
       >
         <NeuralFieldCanvas />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(210,255,0,0.09),transparent_55%)]" />
-        <motion.div
-          style={{ scale: heroScale }}
-          className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-8 lg:grid-cols-12"
-        >
-          <motion.div style={{ y: heroParallax }} className="lg:col-span-6 space-y-6">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.9 }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#D2FF00]/40 bg-[#D2FF00]/10 px-3.5 py-1.5 font-mono-tech text-xs text-[#D2FF00]"
-            >
-              <span className="h-2 w-2 rounded-full bg-[#D2FF00] animate-pulse" />
-              {t.hero.badge}
-            </motion.div>
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none text-center font-display text-[18vw] leading-none text-white/[0.025]">
+          AI ENGINEER
+        </div>
 
-            <div className="space-y-1">
-              <SplitReveal delay={0.95}>
-                <h1 className="font-display text-6xl sm:text-8xl lg:text-[7rem] leading-[0.9] tracking-tight text-[#F4F4F0]">
-                  {t.hero.firstName}{' '}
-                  <span className="text-[#D2FF00]">{t.hero.lastName}</span>
-                </h1>
-              </SplitReveal>
-              <SplitReveal delay={1.05}>
-                <p className="font-mono-tech text-sm sm:text-base font-semibold tracking-widest text-zinc-300 pt-2">
-                  {t.hero.role}
-                </p>
-              </SplitReveal>
+        <motion.div
+          style={{ y: heroParallax }}
+          className="relative z-10 mx-auto my-auto w-full max-w-7xl px-4 sm:px-8"
+        >
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.9 }}
+            className="inline-flex items-center gap-2 border-l-2 border-[#D2FF00] pl-3 font-mono-tech text-xs text-[#D2FF00]"
+          >
+            {t.hero.badge}
+          </motion.div>
+
+          <div className="mt-6">
+            <SplitReveal delay={0.95}>
+              <h1 className="font-display text-[17vw] sm:text-[11rem] lg:text-[13rem] leading-[0.85] tracking-tight text-[#F4F4F0]">
+                {t.hero.firstName}{' '}
+                <span className="text-[#D2FF00]">{t.hero.lastName}</span>
+              </h1>
+            </SplitReveal>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-8 border-t border-zinc-800/80 pt-8 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-6 space-y-4">
+              <p className="font-mono-tech text-xs sm:text-sm font-bold tracking-widest text-[#D2FF00]">
+                {t.hero.role}
+              </p>
+              <p className="max-w-xl text-base sm:text-lg text-zinc-300 leading-relaxed">
+                {t.hero.bio}
+              </p>
             </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.15 }}
-              className="max-w-xl text-base sm:text-lg text-zinc-400 leading-relaxed"
-            >
-              {t.hero.bio}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.25 }}
-              className="flex flex-wrap items-center gap-3 pt-1"
-            >
+            <div className="md:col-span-6 flex flex-wrap items-center md:justify-end gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-full bg-[#D2FF00] px-6 py-3 font-mono-tech text-xs font-bold text-[#0A0A0B] hover:scale-105 hover:bg-white transition-all"
+                className="inline-flex items-center gap-2 bg-[#D2FF00] px-7 py-4 font-mono-tech text-xs font-bold text-[#0A0A0B] hover:bg-white transition-colors"
               >
                 {t.hero.ctaWork}
                 <ArrowUpRight className="h-4 w-4" />
@@ -173,7 +186,7 @@ export default function App() {
               <a
                 href="/CV_Adil_Chagri_2027.pdf"
                 download="CV_Adil_Chagri_2027.pdf"
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900 px-5 py-3 font-mono-tech text-xs font-semibold text-[#F4F4F0] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-all"
+                className="inline-flex items-center gap-2 border border-zinc-700 px-6 py-4 font-mono-tech text-xs font-semibold text-[#F4F4F0] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors"
               >
                 <Download className="h-4 w-4" />
                 {t.nav.downloadCv}
@@ -183,7 +196,7 @@ export default function App() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Adil Chagri GitHub"
-                className="rounded-full border border-zinc-800 p-3 text-zinc-300 hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors"
+                className="border border-zinc-800 p-4 text-zinc-300 hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors"
               >
                 <Github className="h-4 w-4" />
               </a>
@@ -192,286 +205,333 @@ export default function App() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Adil Chagri LinkedIn"
-                className="rounded-full border border-zinc-800 p-3 text-zinc-300 hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors"
+                className="border border-zinc-800 p-4 text-zinc-300 hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
-            </motion.div>
-
-            {/* Telemetry Stat Strip */}
-            <div className="grid grid-cols-3 gap-4 border-t border-zinc-800/80 pt-6">
-              {t.hero.stats.map((st) => (
-                <div key={st.label}>
-                  <div className="font-display text-2xl sm:text-3xl text-[#D2FF00]">
-                    {st.value}
-                  </div>
-                  <div className="font-mono-tech text-[10px] sm:text-xs text-zinc-500">
-                    {st.label}
-                  </div>
-                </div>
-              ))}
             </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 1.0 }}
-            className="lg:col-span-6 relative"
-          >
-            <InteractiveAIConsole />
-          </motion.div>
+          </div>
         </motion.div>
+
+        {/* Bottom Telemetry Strip */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8 pt-8">
+          <div className="grid grid-cols-3 gap-4 border-t border-zinc-900 pt-4">
+            {t.hero.stats.map((st) => (
+              <div key={st.label}>
+                <div className="font-display text-2xl sm:text-4xl text-[#D2FF00]">
+                  {st.value}
+                </div>
+                <div className="font-mono-tech text-[10px] sm:text-xs text-zinc-500">
+                  {st.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* DUAL SCROLL-SCRUBBED KINETIC RIBBONS */}
-      <div className="overflow-hidden border-b border-zinc-800 bg-[#D2FF00] py-2.5 text-[#0A0A0B]">
-        <motion.div
-          style={{ x: scrubLeft }}
-          className="flex whitespace-nowrap font-display text-xl sm:text-2xl tracking-wider gap-8"
-        >
-          <span>PYTORCH & DEEP LEARNING</span>
-          <span>•</span>
-          <span>FASTAPI & PYTHON BACKEND</span>
-          <span>•</span>
-          <span>NLP & LLM AGENTS</span>
-          <span>•</span>
-          <span>NEXT.JS & TYPESCRIPT</span>
-          <span>•</span>
-          <span>COMPUTER VISION</span>
-          <span>•</span>
-          <span>STAGE PFE 2027</span>
-          <span>•</span>
-          <span>PYTORCH & DEEP LEARNING</span>
-          <span>•</span>
-          <span>FASTAPI & PYTHON BACKEND</span>
-        </motion.div>
-      </div>
-      <div className="overflow-hidden border-b border-zinc-800 bg-[#121216] py-2 text-zinc-400">
-        <motion.div
-          style={{ x: scrubRight }}
-          className="flex whitespace-nowrap font-mono-tech text-xs tracking-[0.25em] gap-8"
-        >
-          <span>33.23 dB PSNR MRI U-NET</span>
-          <span>//</span>
-          <span>2ND PLACE RALLY IA MERZOGA 2026</span>
-          <span>//</span>
-          <span>83.6% PIXEL ACC DEEPGLOBE</span>
-          <span>//</span>
-          <span>AVAILABLE FEBRUARY 2027</span>
-          <span>//</span>
-          <span>33.23 dB PSNR MRI U-NET</span>
-          <span>//</span>
-          <span>2ND PLACE RALLY IA MERZOGA 2026</span>
-        </motion.div>
-      </div>
-
-      {/* SECTION 01: ABOUT & STACK */}
-      <section id="about" className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5 space-y-5">
-            <span className="font-mono-tech text-xs text-[#D2FF00]">{t.about.tag}</span>
-            <SplitReveal>
-              <h2 className="font-display text-4xl sm:text-6xl leading-none text-[#F4F4F0]">
-                {t.about.title}
-              </h2>
-            </SplitReveal>
-            <p className="text-zinc-400 leading-relaxed">{t.about.p1}</p>
-            <p className="text-zinc-400 leading-relaxed">{t.about.p2}</p>
+      {/* 01 // HIGH-CONTRAST ACID LIME EDITORIAL MANIFESTO */}
+      <section id="about" className="bg-[#D2FF00] text-[#0A0A0B] py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="flex items-center justify-between border-b border-black/20 pb-4 font-mono-tech text-xs font-bold">
+            <span>{t.about.tag}</span>
+            <span>MARRAKECH / KHOURIBGA, MA</span>
           </div>
 
-          <div className="lg:col-span-7 space-y-6">
-            <PipelineVisualizer />
-            <div className="font-mono-tech text-xs text-zinc-400">{t.about.stackTitle}</div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {TECH_STACK.map((cat, idx) => (
+          <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6 space-y-6">
+              <SplitReveal>
+                <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.9]">
+                  {t.about.title}
+                </h2>
+              </SplitReveal>
+              <p className="text-base sm:text-lg font-medium text-black/80 leading-relaxed">
+                {t.about.p1}
+              </p>
+              <p className="text-base sm:text-lg text-black/75 leading-relaxed">
+                {t.about.p2}
+              </p>
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col justify-between">
+              <div>
+                <div className="font-mono-tech text-xs font-bold uppercase tracking-widest mb-4">
+                  {t.about.stackTitle} (INTERACTIVE)
+                </div>
+                <div className="divide-y divide-black/20 border-y border-black/20">
+                  {TECH_STACK.map((cat, idx) => (
+                    <div key={cat.group} className="py-4">
+                      <button
+                        type="button"
+                        onClick={() => setActivePipeline(idx)}
+                        className="flex w-full items-center justify-between text-left"
+                      >
+                        <span className="font-display text-2xl sm:text-3xl tracking-tight">
+                          0{idx + 1}. {cat.group.toUpperCase()}
+                        </span>
+                        <span className="font-mono-tech text-xs font-bold">
+                          {activePipeline === idx ? '—' : '+'}
+                        </span>
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {activePipeline === idx && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.25 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="mt-3 flex flex-wrap gap-2">
+                              {cat.items.map((item) => (
+                                <span
+                                  key={item}
+                                  className="bg-[#0A0A0B] px-3 py-1 font-mono-tech text-xs text-[#D2FF00]"
+                                >
+                                  {item}
+                                </span>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SCROLL-SCRUBBED KINETIC DIVIDER */}
+      <div className="overflow-hidden border-y border-zinc-800 bg-[#0A0A0B] py-4">
+        <motion.div
+          style={{ x: scrubLeft }}
+          className="flex whitespace-nowrap font-display text-4xl sm:text-6xl tracking-wider text-zinc-800 gap-10"
+        >
+          <span>PYTORCH • FASTAPI • COMPUTER VISION • NLP • NEXT.JS • ORACLE 19C • DOCKER •</span>
+          <span>PYTORCH • FASTAPI • COMPUTER VISION • NLP • NEXT.JS • ORACLE 19C • DOCKER •</span>
+        </motion.div>
+      </div>
+
+      {/* 02 // INTERACTIVE SPLIT SHOWCASE STAGE (NO CARD GRID!) */}
+      <section id="projects" className="bg-[#0A0A0B] py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="mb-12">
+            <span className="font-mono-tech text-xs text-[#D2FF00]">{t.projects.tag}</span>
+            <SplitReveal>
+              <h2 className="font-display text-5xl sm:text-7xl leading-none text-[#F4F4F0] mt-2">
+                {t.projects.title}
+              </h2>
+            </SplitReveal>
+          </div>
+
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+            {/* Left: Interactive Index List */}
+            <div className="lg:col-span-6 divide-y divide-zinc-800 border-y border-zinc-800">
+              {PROJECTS.map((proj, idx) => {
+                const isSelected = idx === activeProjIdx;
+                return (
+                  <button
+                    key={proj.id}
+                    type="button"
+                    onMouseEnter={() => setActiveProjIdx(idx)}
+                    onClick={() => setActiveProjIdx(idx)}
+                    className={`group flex w-full items-center justify-between py-5 text-left transition-all ${
+                      isSelected ? 'pl-4 border-l-4 border-[#D2FF00]' : 'hover:pl-2'
+                    }`}
+                  >
+                    <div>
+                      <div className="font-mono-tech text-[11px] text-zinc-500">
+                        <span className={isSelected ? 'text-[#D2FF00] font-bold' : ''}>
+                          {proj.num}
+                        </span>{' '}
+                        // {proj.badge}
+                      </div>
+                      <div
+                        className={`mt-1 text-xl sm:text-2xl font-bold transition-colors ${
+                          isSelected ? 'text-[#D2FF00]' : 'text-[#F4F4F0] group-hover:text-zinc-300'
+                        }`}
+                      >
+                        <ScrambleText text={proj.title} />
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      className={`h-5 w-5 shrink-0 transition-transform ${
+                        isSelected
+                          ? 'text-[#D2FF00] translate-x-0.5 -translate-y-0.5'
+                          : 'text-zinc-600'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right: Sticky Live Telemetry Stage */}
+            <div className="lg:col-span-6 lg:sticky lg:top-24">
+              <AnimatePresence mode="wait">
                 <motion.div
-                  key={cat.group}
+                  key={activeProj.id}
+                  initial={{ opacity: 0, y: 16, clipPath: 'inset(0 0 12% 0)' }}
+                  animate={{ opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)' }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="border border-zinc-800 bg-[#111114] p-7 sm:p-9"
+                >
+                  <div className="flex items-center justify-between font-mono-tech text-xs text-[#D2FF00]">
+                    <span className="inline-flex items-center gap-2">
+                      <Terminal className="h-4 w-4" />
+                      CASE STUDY {activeProj.num}
+                    </span>
+                    <span className="bg-[#D2FF00]/15 px-2.5 py-1 text-[11px]">
+                      {activeProj.metric}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-3xl sm:text-4xl text-[#F4F4F0] leading-tight">
+                    {activeProj.title}
+                  </h3>
+
+                  <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
+                    {activeProj.summary[lang] || activeProj.summary.en}
+                  </p>
+
+                  <ProjectStageDiagram project={activeProj} />
+
+                  <div className="mt-7 flex items-center justify-between border-t border-zinc-800 pt-5">
+                    <a
+                      href={activeProj.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 bg-[#D2FF00] px-5 py-3 font-mono-tech text-xs font-bold text-[#0A0A0B] hover:bg-white transition-colors"
+                    >
+                      <Github className="h-4 w-4" />
+                      {t.projects.codeBtn}
+                    </a>
+                    <span className="font-mono-tech text-[11px] text-zinc-500">
+                      GITHUB VERIFIED
+                    </span>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 03 // CRISP OFF-WHITE MAGAZINE SPREAD (EXPERIENCE & EDUCATION) */}
+      <section id="experience" className="bg-[#F4F4F0] text-[#0A0A0B] py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="flex items-baseline justify-between border-b-2 border-[#0A0A0B] pb-4">
+            <span className="font-mono-tech text-xs font-bold">{t.experience.tag}</span>
+            <span className="font-display text-4xl sm:text-5xl text-black/15">03</span>
+          </div>
+
+          <SplitReveal>
+            <h2 className="font-display text-5xl sm:text-7xl leading-none mt-6 mb-12">
+              {t.experience.title}
+            </h2>
+          </SplitReveal>
+
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7 space-y-8">
+              <div className="font-mono-tech text-xs font-bold uppercase tracking-widest text-black/50">
+                EXPERIENCE
+              </div>
+              {experiences.map((exp, idx) => (
+                <motion.div
+                  key={exp.title}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className="rounded-2xl border border-zinc-800 bg-[#121215] p-5 hover:border-[#D2FF00]/60 transition-colors"
+                  transition={{ duration: 0.45, delay: idx * 0.1 }}
+                  className="border-t border-black/20 pt-6"
                 >
-                  <h3 className="font-mono-tech text-xs font-bold text-[#D2FF00] mb-3">
-                    {cat.group.toUpperCase()}
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5">
-                    {cat.items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-md border border-zinc-800 bg-zinc-900/90 px-2.5 py-1 font-mono-tech text-xs text-zinc-200"
-                      >
-                        {item}
-                      </span>
-                    ))}
+                  <div className="font-mono-tech text-xs font-bold text-black/60">
+                    {exp.period}
                   </div>
+                  <h3 className="mt-1 text-2xl font-bold">{exp.title}</h3>
+                  <div className="font-mono-tech text-xs font-semibold text-black/70 mt-1">
+                    {exp.org}
+                  </div>
+                  <p className="mt-3 text-sm sm:text-base text-black/75 leading-relaxed">
+                    {exp.detail}
+                  </p>
                 </motion.div>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* SECTION 02: PROJECTS */}
-      <section
-        id="projects"
-        className="border-y border-zinc-800/80 bg-[#0E0E11] py-16 sm:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-10">
-            <div>
-              <span className="font-mono-tech text-xs text-[#D2FF00]">{t.projects.tag}</span>
-              <SplitReveal>
-                <h2 className="font-display text-4xl sm:text-6xl leading-none text-[#F4F4F0] mt-2">
-                  {t.projects.title}
-                </h2>
-              </SplitReveal>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {t.projects.filters.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setFilter(f.id)}
-                  className={`rounded-full px-4 py-1.5 font-mono-tech text-xs transition-all ${
-                    filter === f.id
-                      ? 'bg-[#D2FF00] font-bold text-[#0A0A0B]'
-                      : 'border border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-600 hover:text-white'
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((proj) => (
-                <TiltCard
-                  key={proj.id}
-                  onClick={() => setSelectedProject(proj)}
-                  className="group cursor-pointer rounded-2xl border border-zinc-800 bg-[#141418] p-6 flex flex-col justify-between hover:border-[#D2FF00] transition-colors"
-                >
-                  <div>
-                    <div className="flex items-center justify-between font-mono-tech text-[11px] text-zinc-500 mb-3">
-                      <span className="text-[#D2FF00] font-bold">{proj.num}</span>
-                      <span>{proj.badge}</span>
+            <div className="lg:col-span-5 space-y-6 bg-[#0A0A0B] p-7 sm:p-9 text-[#F4F4F0]">
+              <div className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#D2FF00]">
+                EDUCATION & LEADERSHIP
+              </div>
+              <div className="divide-y divide-zinc-800">
+                {education.map((edu) => (
+                  <div key={edu.title} className="py-4 first:pt-0 last:pb-0">
+                    <div className="font-mono-tech text-[11px] text-[#D2FF00]">
+                      {edu.period}
                     </div>
-                    <h3 className="text-xl font-bold text-[#F4F4F0] group-hover:text-[#D2FF00] transition-colors">
-                      <ScrambleText text={proj.title} />
-                    </h3>
-                    <div className="mt-2 inline-flex items-center gap-1.5 rounded bg-[#D2FF00]/10 px-2 py-0.5 font-mono-tech text-[11px] text-[#D2FF00]">
-                      <Sparkles className="h-3 w-3" />
-                      {proj.metric}
+                    <div className="mt-1 text-base font-bold">{edu.title}</div>
+                    <div className="font-mono-tech text-xs text-zinc-400 mt-0.5">
+                      {edu.org}
                     </div>
-                    <p className="mt-3 text-sm text-zinc-400 leading-relaxed line-clamp-3">
-                      {proj.summary[lang] || proj.summary.en}
+                    <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
+                      {edu.detail}
                     </p>
                   </div>
-
-                  <div className="mt-6 pt-4 border-t border-zinc-800/80">
-                    <div className="flex flex-wrap gap-1.5 mb-4">
-                      {proj.stack.map((s) => (
-                        <span
-                          key={s}
-                          className="rounded bg-zinc-900 px-2 py-0.5 font-mono-tech text-[11px] text-zinc-300"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex items-center justify-between font-mono-tech text-xs font-bold text-[#D2FF00]">
-                      <span>{t.projects.viewBtn}</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </div>
-                  </div>
-                </TiltCard>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* SECTION 03: EXPERIENCE & EDUCATION */}
-      <section id="experience" className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
-        <span className="font-mono-tech text-xs text-[#D2FF00]">{t.experience.tag}</span>
-        <SplitReveal>
-          <h2 className="font-display text-4xl sm:text-6xl leading-none text-[#F4F4F0] mt-2 mb-12">
-            {t.experience.title}
-          </h2>
-        </SplitReveal>
-
-        <div className="relative space-y-6 border-l-2 border-zinc-800 pl-6 sm:pl-10">
-          {TIMELINE.map((item, idx) => (
-            <motion.div
-              key={`${item.title}-${idx}`}
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="relative rounded-2xl border border-zinc-800/90 bg-[#121215] p-5 sm:p-6 hover:border-[#D2FF00]/60 transition-colors"
-            >
-              <span className="absolute -left-[33px] sm:-left-[49px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#0A0A0B] bg-[#D2FF00]" />
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                <span className="font-mono-tech text-xs font-bold text-[#D2FF00]">
-                  {item.period}
-                </span>
-                <span className="rounded-full border border-zinc-700 px-2.5 py-0.5 font-mono-tech text-[10px] text-zinc-300">
-                  {item.type}
-                </span>
+                ))}
               </div>
-              <h3 className="text-lg font-bold text-[#F4F4F0]">{item.title}</h3>
-              <div className="font-mono-tech text-xs text-zinc-400 mt-0.5">{item.org}</div>
-              <p className="mt-2.5 text-sm text-zinc-400 leading-relaxed">{item.detail}</p>
-            </motion.div>
-          ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* SECTION 04: CONTACT */}
-      <section
-        id="contact"
-        className="border-t border-zinc-800 bg-[#111114] py-16 sm:py-24"
-      >
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-8">
+      {/* 04 // OBSIDIAN FINALE & MAGNETIC CTA */}
+      <section id="contact" className="bg-[#0A0A0B] py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-4 text-center sm:px-8">
           <span className="font-mono-tech text-xs text-[#D2FF00]">{t.contact.tag}</span>
           <SplitReveal>
-            <h2 className="font-display text-5xl sm:text-7xl leading-none text-[#F4F4F0] mt-3">
+            <h2 className="font-display text-6xl sm:text-8xl lg:text-9xl leading-[0.88] text-[#F4F4F0] mt-4">
               {t.contact.title}
             </h2>
           </SplitReveal>
-          <p className="mx-auto mt-5 max-w-2xl text-zinc-400 leading-relaxed">
+          <p className="mx-auto mt-6 max-w-2xl text-zinc-400 leading-relaxed">
             {t.contact.subtitle}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <motion.a
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.97 }}
               href="mailto:adilchagri7@gmail.com"
-              className="inline-flex items-center gap-2 rounded-full bg-[#D2FF00] px-6 py-3 font-mono-tech text-xs font-bold text-[#0A0A0B] hover:bg-white transition-colors"
+              className="inline-flex items-center gap-2 bg-[#D2FF00] px-8 py-4 font-mono-tech text-xs font-bold text-[#0A0A0B] hover:bg-white transition-colors"
             >
               <Mail className="h-4 w-4" />
               {t.contact.emailBtn}
-            </a>
-            <a
+            </motion.a>
+            <motion.a
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.97 }}
               href="https://wa.me/212770498926"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900 px-6 py-3 font-mono-tech text-xs font-semibold text-[#F4F4F0] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors"
+              className="inline-flex items-center gap-2 border border-zinc-700 px-8 py-4 font-mono-tech text-xs font-semibold text-[#F4F4F0] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors"
             >
               <MessageCircle className="h-4 w-4" />
               {t.contact.waBtn}
-            </a>
-            <a
+            </motion.a>
+            <motion.a
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.97 }}
               href="/CV_Adil_Chagri_2027.pdf"
               download="CV_Adil_Chagri_2027.pdf"
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900 px-6 py-3 font-mono-tech text-xs font-semibold text-[#F4F4F0] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors"
+              className="inline-flex items-center gap-2 border border-zinc-700 px-8 py-4 font-mono-tech text-xs font-semibold text-[#F4F4F0] hover:border-[#D2FF00] hover:text-[#D2FF00] transition-colors"
             >
               <Download className="h-4 w-4" />
               {t.contact.cvBtn}
-            </a>
+            </motion.a>
           </div>
         </div>
       </section>
@@ -499,73 +559,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      {/* PROJECT MODAL */}
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ scale: 0.92, y: 20, opacity: 0 }}
-              animate={{ scale: 1, y: 0, opacity: 1 }}
-              exit={{ scale: 0.94, y: 12, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-xl rounded-3xl border border-zinc-700 bg-[#141418] p-6 sm:p-8"
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                aria-label="Close modal"
-                className="absolute right-5 top-5 rounded-full border border-zinc-700 p-2 text-zinc-400 hover:border-[#D2FF00] hover:text-[#D2FF00]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-
-              <span className="font-mono-tech text-xs text-[#D2FF00]">
-                {selectedProject.num} // {selectedProject.badge}
-              </span>
-              <h3 className="mt-2 text-2xl font-bold text-[#F4F4F0]">
-                {selectedProject.title}
-              </h3>
-              <div className="mt-2 inline-block rounded bg-[#D2FF00]/15 px-2.5 py-1 font-mono-tech text-xs text-[#D2FF00]">
-                {selectedProject.metric}
-              </div>
-              <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
-                {selectedProject.summary[lang] || selectedProject.summary.en}
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-2">
-                {selectedProject.stack.map((s) => (
-                  <span
-                    key={s}
-                    className="rounded-md border border-zinc-700 bg-zinc-900 px-2.5 py-1 font-mono-tech text-xs text-zinc-200"
-                  >
-                    {s}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-7 flex items-center gap-3">
-                <a
-                  href={selectedProject.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#D2FF00] px-5 py-2.5 font-mono-tech text-xs font-bold text-[#0A0A0B] hover:bg-white transition-colors"
-                >
-                  <Github className="h-4 w-4" />
-                  {t.projects.codeBtn}
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }
