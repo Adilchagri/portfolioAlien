@@ -233,54 +233,98 @@ export default function App() {
       {/* 02 // MANIFESTO STATEMENT (MIDNIGHT SLATE + BLOCK WIPE REVEALS) */}
       <section
         id="manifesto"
-        className="bg-[#0E141B] bg-contours-dark py-24 sm:py-36 text-[#F3F5F7]"
+        className="bg-[#0E141B] bg-contours-dark py-24 sm:py-32 text-[#F3F5F7]"
       >
-        <div className="mx-auto max-w-6xl px-4 text-center sm:px-8">
-          <div className="mx-auto mb-10 inline-flex items-center gap-3 border border-[#00F5D4]/30 px-4 py-1.5 font-mono-tech text-[11px] tracking-[0.2em] text-[#00F5D4]">
-            <span>MARRAKECH / KHOURIBGA</span>
-            <span>•</span>
-            <span>AI & FULL STACK</span>
+        <div className="mx-auto max-w-6xl px-4 sm:px-8">
+          <div className="text-center">
+            <div className="mx-auto mb-8 inline-flex items-center gap-3 border border-[#00F5D4]/40 bg-[#00F5D4]/10 px-4 py-1.5 font-mono-tech text-[11px] tracking-[0.2em] text-[#00F5D4]">
+              <span>MARRAKECH / KHOURIBGA</span>
+              <span>•</span>
+              <span>AI & FULL STACK</span>
+            </div>
+
+            <div className="space-y-3">
+              <div>
+                <BlockWipeReveal blockColor="#00F5D4">
+                  <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl leading-[1.04] tracking-wide">
+                    REDEFINING{' '}
+                    <span className="font-serif-editorial italic font-normal text-[#00F5D4]">
+                      MODELS
+                    </span>
+                    , SHIPPING
+                  </h2>
+                </BlockWipeReveal>
+              </div>
+              <div>
+                <BlockWipeReveal blockColor="#00F5D4" delay={0.1}>
+                  <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl leading-[1.04] tracking-wide">
+                    REAL{' '}
+                    <span className="font-serif-editorial italic font-normal text-[#00F5D4]">
+                      SYSTEMS
+                    </span>
+                    , BRIDGING
+                  </h2>
+                </BlockWipeReveal>
+              </div>
+              <div>
+                <BlockWipeReveal blockColor="#00F5D4" delay={0.2}>
+                  <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl leading-[1.04] tracking-wide">
+                    RESEARCH &{' '}
+                    <span className="font-serif-editorial italic font-normal text-[#00F5D4]">
+                      PRODUCTION
+                    </span>
+                    .
+                  </h2>
+                </BlockWipeReveal>
+              </div>
+            </div>
           </div>
 
-          <div className="space-y-2">
-            <div>
-              <BlockWipeReveal blockColor="#00F5D4">
-                <h2 className="font-display text-4xl sm:text-7xl lg:text-8xl leading-[0.92]">
-                  REDEFINING{' '}
-                  <span className="font-serif-editorial italic font-normal text-[#64DFDF]">
-                    MODELS
+          {/* 3 Scannable Editorial Pillars instead of a dense paragraph */}
+          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {[
+              {
+                num: '01',
+                tag: 'APPLIED AI RESEARCH',
+                metric: '33.23 dB PSNR • 0.900 SSIM',
+                text: 'Low-field MRI super-resolution in PyTorch (Residual U-Net + Monte Carlo Dropout) at SPARK Academy 2026 / MAI Lab.',
+              },
+              {
+                num: '02',
+                tag: 'PRODUCTION ENGINEERING',
+                metric: '2ND PLACE • RALLY IA 2026',
+                text: 'Built Full Stack platforms & AI automation at Atlas Ascenseur Maroc, CODReal SaaS, and ANYS multilingual LLM agent.',
+              },
+              {
+                num: '03',
+                tag: 'ACADEMIC EXCELLENCE',
+                metric: 'MASTER IA 2025–2027',
+                text: "Pursuing Master's in Information Systems & AI at FPK after graduating Valedictorian (BTS) and leading Club Al Khawarizmi.",
+              },
+            ].map((pillar, i) => (
+              <motion.div
+                key={pillar.num}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: i * 0.1 }}
+                whileHover={{ y: -4 }}
+                className="group border-t-2 border-zinc-800 bg-[#080B0F]/70 p-6 hover:border-[#00F5D4] transition-all"
+              >
+                <div className="flex items-center justify-between font-mono-tech text-xs">
+                  <span className="text-[#00F5D4] font-bold">
+                    {pillar.num} // {pillar.tag}
                   </span>
-                  , SHIPPING
-                </h2>
-              </BlockWipeReveal>
-            </div>
-            <div>
-              <BlockWipeReveal blockColor="#00F5D4" delay={0.12}>
-                <h2 className="font-display text-4xl sm:text-7xl lg:text-8xl leading-[0.92]">
-                  REAL{' '}
-                  <span className="font-serif-editorial italic font-normal text-[#64DFDF]">
-                    SYSTEMS
-                  </span>
-                  , BRIDGING
-                </h2>
-              </BlockWipeReveal>
-            </div>
-            <div>
-              <BlockWipeReveal blockColor="#00F5D4" delay={0.24}>
-                <h2 className="font-display text-4xl sm:text-7xl lg:text-8xl leading-[0.92]">
-                  RESEARCH &{' '}
-                  <span className="font-serif-editorial italic font-normal text-[#64DFDF]">
-                    PRODUCTION
-                  </span>
-                  .
-                </h2>
-              </BlockWipeReveal>
-            </div>
+                </div>
+                <div className="mt-3 inline-block bg-[#00F5D4]/15 px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[#00F5D4]">
+                  {pillar.metric}
+                </div>
+                <p className="mt-4 text-sm sm:text-base text-zinc-200 leading-relaxed">
+                  {pillar.text}
+                </p>
+              </motion.div>
+            ))}
           </div>
-
-          <p className="mx-auto mt-10 max-w-2xl text-base sm:text-lg text-zinc-400 leading-relaxed">
-            {t.about.p1} {t.about.p2}
-          </p>
         </div>
       </section>
 
