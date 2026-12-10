@@ -69,6 +69,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [heroLocked, setHeroLocked] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [activeBlade, setActiveBlade] = useState(0);
   const [activeSection, setActiveSection] = useState('top');
 
   const t = PORTFOLIO_COPY[lang];
@@ -471,57 +472,92 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-            {PROJECTS.map((proj, idx) => (
-              <motion.div
-                key={proj.id}
-                initial={{ opacity: 0, y: 36, clipPath: 'inset(0 0 18% 0)' }}
-                whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)' }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -8 }}
-                onClick={() => setSelectedProject(proj)}
-                className={`chamfer-card group cursor-pointer border border-zinc-800 bg-[#0E141B] p-5 flex flex-col justify-between transition-all hover:border-[#00F5D4] hover:shadow-[0_0_35px_rgba(0,245,212,0.14)] ${
-                  idx % 3 === 1 ? 'lg:translate-y-5' : ''
-                }`}
-                data-cursor="pointer"
-              >
-                <div>
-                  <div className="flex items-center justify-between font-mono-tech text-[11px] text-zinc-400 mb-3">
-                    <span className="text-[#00F5D4] font-bold">{proj.num}</span>
-                    <span>{proj.badge}</span>
-                  </div>
-
-                  <ProjectVisual projectId={proj.id} />
-
-                  <h3 className="mt-4 text-xl font-bold text-[#F3F5F7] group-hover:text-[#00F5D4] transition-colors">
-                    <ScrambleText text={proj.title} />
-                  </h3>
-
-                  <p className="mt-2.5 text-sm text-zinc-300 leading-relaxed line-clamp-2">
-                    {proj.story?.impact || proj.summary[lang] || proj.summary.en}
-                  </p>
-                </div>
-
-                <div className="mt-5">
-                  <div className="flex flex-wrap gap-1.5">
-                    {proj.stack.map((s) => (
-                      <span
-                        key={s}
-                        className="bg-[#080B0F] px-2.5 py-0.5 font-mono-tech text-[11px] text-zinc-300"
-                      >
-                        {s}
+          <div className="flex flex-col lg:flex-row gap-3 lg:h-[520px]">
+            {PROJECTS.map((proj, idx) => {
+              const isOpen = activeBlade === idx;
+              return (
+                <motion.div
+                  key={proj.id}
+                  layout
+                  onMouseEnter={() => setActiveBlade(idx)}
+                  onClick={() => {
+                    if (isOpen) {
+                      setSelectedProject(proj);
+                    } else {
+                      setActiveBlade(idx);
+                    }
+                  }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+                  className={`relative cursor-pointer overflow-hidden border transition-colors ${
+                    isOpen
+                      ? 'lg:flex-[4.2] border-[#00F5D4] bg-[#0E141B] shadow-[0_0_45px_rgba(0,245,212,0.14)]'
+                      : 'lg:flex-[0.75] border-zinc-800 bg-[#0B0F15] hover:border-zinc-600'
+                  }`}
+                  data-cursor="pointer"
+                >
+                  {!isOpen ? (
+                    /* Collapsed Kinetic Blade */
+                    <div className="flex lg:flex-col items-center justify-between h-full p-4 lg:py-6">
+                      <span className="font-display text-2xl lg:text-3xl text-[#00F5D4]">
+                        {proj.num}
                       </span>
-                    ))}
-                  </div>
+                      <span className="font-mono-tech text-xs font-bold tracking-widest text-zinc-300 lg:[writing-mode:vertical-rl] lg:rotate-180 truncate max-w-[200px] lg:max-h-[280px]">
+                        {proj.title.split('—')[0].trim().toUpperCase()}
+                      </span>
+                      <span className="h-2 w-2 rounded-full bg-[#00F5D4]/60" />
+                    </div>
+                  ) : (
+                    /* Expanded Interactive Showcase Blade */
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.25 }}
+                      className="flex h-full flex-col justify-between p-6 sm:p-8"
+                    >
+                      <div className="flex items-center justify-between font-mono-tech text-xs">
+                        <span className="text-[#00F5D4] font-bold">
+                          {proj.num} // {proj.badge}
+                        </span>
+                        <span className="bg-[#00F5D4]/15 px-2.5 py-1 text-[11px] text-[#00F5D4]">
+                          {proj.metric}
+                        </span>
+                      </div>
 
-                  <div className="mt-4 flex items-center justify-between pt-3 border-t border-zinc-800/80 font-mono-tech text-xs">
-                    <span className="text-[#00F5D4] font-bold">READ STORY</span>
-                    <ArrowUpRight className="h-4 w-4 text-zinc-400 group-hover:text-[#00F5D4] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                      <div className="my-4">
+                        <ProjectVisual projectId={proj.id} />
+                      </div>
+
+                      <div>
+                        <h3 className="font-display text-2xl sm:text-4xl text-[#F3F5F7] leading-tight">
+                          <ScrambleText text={proj.title} />
+                        </h3>
+                        <p className="mt-2 text-sm text-zinc-300 leading-relaxed line-clamp-2">
+                          {proj.story?.impact || proj.summary[lang] || proj.summary.en}
+                        </p>
+
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {proj.stack.map((s) => (
+                            <span
+                              key={s}
+                              className="bg-[#080B0F] border border-zinc-800 px-2.5 py-0.5 font-mono-tech text-[11px] text-zinc-300"
+                            >
+                              {s}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-5 flex items-center justify-between pt-4 border-t border-zinc-800/80 font-mono-tech text-xs">
+                        <span className="text-[#00F5D4] font-bold">
+                          CLICK AGAIN FOR FULL STORY
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 text-[#00F5D4]" />
+                      </div>
+                    </motion.div>
+                  )}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
